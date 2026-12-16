@@ -4,35 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú Delicious Food Express</title>
-    
-    <link rel="preload" href="img/fondo-burger.webp" as="image"> 
+    <meta name="description" content="Menú de Delicious Food Express: hamburguesas, perros calientes, pepitos, picadas, chuzos, salchipapas, pizzas, postres y jugos naturales. Pide por WhatsApp.">
+    <link rel="canonical" href="https://deliciousfoodmed.github.io/">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Delicious Food Express">
+    <meta property="og:title" content="Menú Delicious Food Express">
+    <meta property="og:description" content="Hamburguesas, perros, pepitos, picadas, salchipapas, pizzas y más. Mira el menú y pide por WhatsApp.">
+    <meta property="og:url" content="https://deliciousfoodmed.github.io/">
+    <meta property="og:image" content="https://deliciousfoodmed.github.io/img/logo.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Conexiones anticipadas a los servidores de fuentes e íconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link rel="preload" href="img/fondo_burger_actualizado.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap">
     <link rel="stylesheet" href="style.css">
-    
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Íconos: se cargan sin bloquear la primera pintura de la página -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+          crossorigin="anonymous" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </noscript>
+
+    <script src="main.js" defer></script>
 </head>
 <body>
     <header class="hero-fullscreen">
-        <header class="hero-fullscreen">
         <div class="hero-bg"></div>
-        
         <div class="overlay-dark"></div>
-        
+
         <div class="hero-content">
             <div class="logo-wrapper">
-                <img src="./img/logo.jpg" alt="Logo Delicious Food" class="big-logo">
+                <img src="img/logo.jpg" alt="Logo Delicious Food" class="big-logo" width="266" height="266" fetchpriority="high">
             </div>
             <h1 class="brand-title">DELICIOUS <br><span class="yellow-text">FOOD</span></h1>
-            <p class="brand-subtitle">Sabor Urbano & Express</p>        
+            <p class="brand-subtitle">Sabor Urbano &amp; Express</p>
         </div>
 
-        <a href="#menu-inicio" class="scroll-down-arrow">
-            <i class="fas fa-chevron-down"></i>
+        <a href="#menu-inicio" class="scroll-down-arrow" aria-label="Ir al menú">
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
         </a>
     </header>
-    </header>
 
-    <nav class="app-nav" id="menu-inicio">
+    <nav class="app-nav" id="menu-inicio" aria-label="Categorías del menú">
         <div class="nav-scroll">
             <a href="#hamburguesas" class="nav-item active">🍔 Hamburguesas</a>
             <a href="#perros" class="nav-item">🌭 Perros</a>
@@ -51,226 +73,222 @@
 
         <section id="hamburguesas" class="category-block">
             <h2 class="cat-title">🍔 Hamburguesas</h2>
-            <p class="cat-desc">Vegetales (Cebolla, Tomate, Lechuga), Ripio, Huevo, Tocineta, Jámon, Queso y Salsas. <br> 
-            <p class="cat-desc">Puedes adicionar papas a la francesa por solo:  <span class="price" style="font-size: 16px;">$7.000</span> </p></p>
+            <p class="cat-desc">Vegetales (Cebolla, Tomate, Lechuga), Ripio, Huevo, Tocineta, Jámon, Queso y Salsas.</p>
+            <p class="cat-desc">Puedes adicionar papas a la francesa por solo: <span class="price price--small">$7.000</span></p>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_carne.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_carne.webp" alt="Burger de Carne" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger de Carne</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Carne</button></h3>
                     <p class="desc">Croqueta de carne 120gr (molida 100% de res).</p>
                     <span class="price">$23.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_hawaiana.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_hawaiana.webp" alt="Burger Hawaiana" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Hawaiana</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Hawaiana</button></h3>
                     <p class="desc">Carne de croqueta y piña en almíbar.</p>
                     <span class="price">$25.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_doble_delicious.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_doble_delicious.webp" alt="Burger Doble Delicious" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Doble Delicious</h3>
-                    <p class="desc"><strong>¡Son 2 hamburguesas en 1!</strong> Doble Hamburguesa de Croqueta de Carne en Dos Pisos de Pan.</p>                    <span class="price">$43.500</span>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Doble Delicious</button></h3>
+                    <p class="desc"><strong>¡Son 2 hamburguesas en 1!</strong> Doble Hamburguesa de Croqueta de Carne en Dos Pisos de Pan.</p>
+                    <span class="price">$43.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_delicious.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_delicious.webp" alt="Burger Delicious Food" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Delicious Food</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Delicious Food</button></h3>
                     <p class="desc">
-                        <strong style="color: #E63946; font-size: 12px;">★ 4 PROTEÍNAS EN 1 ★</strong><br>
+                        <strong class="highlight-note">★ 4 PROTEÍNAS EN 1 ★</strong><br>
                         La Bestia: Contiene Croqueta de Carne, Filete de Pollo, Carne Mechada y Chuleta Ahumada.
-                    </p>                    <span class="price">$52.000</span>
+                    </p>
+                    <span class="price">$52.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_ranchera.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_ranchera.jpeg" alt="Burger Ranchera" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Ranchera</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Ranchera</button></h3>
                     <p class="desc">Filete de Solomo cortado y salteado con Cebolla Caramelizada</p>
                     <span class="price">$28.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_mechada.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_mechada.webp" alt="Burger de Mechada" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger de Mechada</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Mechada</button></h3>
                     <p class="desc">Deliciosa carne mechada.</p>
                     <span class="price">$28.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_pollo.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_pollo.jpeg" alt="Burger de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger de Pollo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Pollo</button></h3>
                     <p class="desc">Filete de pollo a la plancha.</p>
                     <span class="price">$27.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_chuleta.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_chuleta.webp" alt="Burger de Chuleta" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger de Chuleta</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Chuleta</button></h3>
                     <p class="desc">Chuleta ahumada.</p>
                     <span class="price">$29.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_mixta.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_mixta.jpeg" alt="Burger Mixta" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Mixta</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Mixta</button></h3>
                     <p class="desc">Elige 2 Proteínas entre (Croqueta de Carne, Filete de pollo, Chuleta o Carne Desmechada).</p>
                     <span class="price">$40.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_mexicana.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_mexicana.webp" alt="Burger Mexicana" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Mexicana</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Mexicana</button></h3>
                     <p class="desc">Carne de Croqueta, Picante, Jalapeño y aguacate.</p>
                     <span class="price">$26.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_ranchera.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_ranchera.jpeg" alt="Burger Ranchera Mixta" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Ranchera Mixta</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Ranchera Mixta</button></h3>
                     <p class="desc">Carne de solomo, Cerdo y Pollo cortada y asada.</p>
                     <span class="price">$39.000</span>
                 </div>
             </article>
 
-             <article class="product-card">
-                <div class="photo-frame"><img src="img/mini_burgers.jpeg" alt="Burger"></div>
+            <article class="product-card">
+                <div class="photo-frame"><img src="img/mini_burgers.webp" alt="Mini Burgers (x2)" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Mini Burgers (x2)</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mini Burgers (x2)</button></h3>
                     <p class="desc">2 Mini burgers (carne 80gr, queso o huevo), papas y salsas.</p>
                     <span class="price">$23.000</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_junior.jpeg" alt="Burger"></div>
+                <div class="photo-frame"><img src="img/burger_junior.jpeg" alt="Burger Junior" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burger Junior</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Junior</button></h3>
                     <p class="desc">Croqueta de Carne de 80gr, Queso mozarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa</p>
                     <span class="price">$18.000</span>
                 </div>
             </article>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="perros" class="category-block">
             <h2 class="cat-title">🌭 Perros Calientes</h2>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; margin-top: 20px;">
-                
-                <div class="reference-card" 
+
+            <div class="reference-grid">
+                <article class="reference-card"
                      data-title="Referencia: Perro Tipo 1"
-                     data-desc="Ingredientes: Tocineta, maíz, cebolla, zanahoria, ripio y salsas."
-                     style="cursor: pointer; text-align: center; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                    
-                    <img src="img/perro_tipo_1.jpeg" alt="Referencia Tipo 1" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
-                    <h4 style="margin-bottom: 5px; color: var(--negro);">Tipo 1</h4>
-                    <p style="font-size: 0.85rem; color: #666; line-height: 1.4;">Tocineta, maíz, cebolla, zanahoria, ripio y salsas.</p>
-                </div>
-                
-                <div class="reference-card"
+                     data-desc="Ingredientes: Tocineta, maíz, cebolla, zanahoria, ripio y salsas.">
+                    <img src="img/perro_tipo_1.webp" alt="Perro caliente Tipo 1" width="600" height="600" loading="lazy" decoding="async">
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Tipo 1</button></h3>
+                    <p>Tocineta, maíz, cebolla, zanahoria, ripio y salsas.</p>
+                </article>
+
+                <article class="reference-card"
                      data-title="Referencia: Perro Tipo 2"
-                     data-desc="Ingredientes: Tocineta, queso mozzarella, huevo, jamón, ripio y salsas."
-                     style="cursor: pointer; text-align: center; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                    
-                    <img src="img/perro_tipo_2.jpeg" alt="Referencia Tipo 2" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
-                    <h4 style="margin-bottom: 5px; color: var(--negro);">Tipo 2</h4>
-                    <p style="font-size: 0.85rem; color: #666; line-height: 1.4;">Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.</p>
-                </div>
+                     data-desc="Ingredientes: Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.">
+                    <img src="img/perro_tipo_2.webp" alt="Perro caliente Tipo 2" width="600" height="600" loading="lazy" decoding="async">
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Tipo 2</button></h3>
+                    <p>Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.</p>
+                </article>
 
             </div>
 
-            <h3 style="font-size: 1.2rem; margin-bottom: 15px; color: var(--negro);">Elige tu Salchicha:</h3>
-            
+            <h3 class="sub-title">Elige tu Salchicha:</h3>
+
             <div class="grid-2-col">
-                
-                <article class="mini-card" 
+                <article class="mini-card"
                     data-title="Hot Dog Alemán"
                     data-desc="Salchicha Alemana de excelente calidad."
                     data-label-1="Tipo 1" data-price-1="$20.500"
                     data-label-2="Tipo 2" data-price-2="$20.500">
-                    <h4>Hot Dog Alemán</h4>
+                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Alemán</button></h4>
                     <span class="price">$20.500</span>
                 </article>
 
-                <article class="mini-card" 
+                <article class="mini-card"
                     data-title="Hot Dog Polaco"
                     data-desc="Salchicha Polaca (Sabor ahumado intenso)."
                     data-label-1="Tipo 1" data-price-1="$25.500"
                     data-label-2="Tipo 2" data-price-2="$25.500">
-                    <h4>Hot Dog Polaco</h4>
+                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Polaco</button></h4>
                     <span class="price">$25.500</span>
                 </article>
 
-                <article class="mini-card" 
+                <article class="mini-card"
                     data-title="Hot Dog Kosako"
                     data-desc="Salchicha Kosako (Picante 🌶️)."
                     data-label-1="Tipo 1" data-price-1="$25.500"
                     data-label-2="Tipo 2" data-price-2="$25.500">
-                    <h4>Hot Dog Kosako</h4>
+                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Kosako</button></h4>
                     <p class="desc">Picante 🌶️</p>
                     <span class="price">$25.500</span>
                 </article>
 
-                <article class="mini-card" 
+                <article class="mini-card"
                     data-title="Mini Hot Dog"
                     data-desc="Perfecto para niños o poca hambre."
                     data-label-1="Tipo 1" data-price-1="$13.000"
                     data-label-2="Tipo 2" data-price-2="$13.000">
-                    <h4>Mini Hot Dog</h4>
+                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Mini Hot Dog</button></h4>
                     <p class="desc">Mas Pequeño!</p>
                     <span class="price">$13.000</span>
                 </article>
             </div>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="pepitos" class="category-block">
             <h2 class="cat-title">🥖 Pepitos</h2>
             <p class="cat-desc">Pan Baguette relleno de Carne de Solomo / Pollo o Mixto, Jamón, Queso, Tocineta, Vegetales (Lechuga, Tomate, Cebolla caramelizada, Maiz, Aguacate) y Salsas.</p>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/pepito_20.jpeg" alt="Pepito"></div>
+                <div class="photo-frame"><img src="img/pepito_20.webp" alt="Pepito 20 Centímetros" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Pepito 20 Centímetros</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Pepito 20 Centímetros</button></h3>
                     <span class="price">$41.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/pepito_40.jpeg" alt="Pepito"></div>
+                <div class="photo-frame"><img src="img/pepito_40.webp" alt="Pepito 40 Centímetros" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Pepito 40 Centímetros</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Pepito 40 Centímetros</button></h3>
                     <p class="desc">¡Gigante para compartir!</p>
                     <span class="price">$76.000</span>
                 </div>
             </article>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="picadas" class="category-block">
             <h2 class="cat-title">🍖 Picadas Mixtas</h2>
@@ -279,17 +297,16 @@
             <article class="product-card"
                 data-title="Picada Mixta"
                 data-desc="4 Proteínas: Solomo, Cerdo, Pollo, Chorizo. Acompañado de ensalada, aguacate, papas, queso y arepa."
-                
+
                 data-label-1="Personal"        data-price-1="$46.000"
                 data-label-2="Para 2 Personas" data-price-2="$84.000"
                 data-label-3="Para 4 Personas" data-price-3="$160.000">
-
                 <div class="photo-frame">
-                    <img src="img/picada.jpeg" alt="Picada Mixta">
+                    <img src="img/picada.webp" alt="Picada Mixta" width="600" height="600" loading="lazy" decoding="async">
                 </div>
 
                 <div class="details">
-                    <h3>Picada Mixta</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Picada Mixta</button></h3>
                     <p class="desc">Elige el tamaño ideal para ti o tu grupo.</p>
                     <div class="price-list">
                         <span class="price">Ver Tamaños</span>
@@ -299,126 +316,131 @@
 
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="chuzos" class="category-block">
             <h2 class="cat-title">🍢 Planchas o Chuzos</h2>
             <p class="cat-desc">Pide la Proteína de tu preferencia bien sea en PLANCHA o en CHUZOS por el mismo valor, acompañada de Papas a la Francesa, Ensalada de Lechuga, Tomate y Aguacate, Arepa Frita, Queso Asado y las salsas de tu preferencia.</p>
 
-
             <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_chorizo.jpeg" alt="Salchipapa"></div>
-                     <div class="details">
-                    <h3>Plancha de Chorizo</h3>
+                <div class="photo-frame"><img src="img/plancha_chorizo.webp" alt="Plancha de Chorizo" width="600" height="600" loading="lazy" decoding="async"></div>
+                <div class="details">
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Chorizo</button></h3>
                     <span class="price">$30.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_res.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/plancha_res.webp" alt="Plancha de Res" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Plancha de Res</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Res</button></h3>
                     <span class="price">$33.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/chuzo_res.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/chuzo_res.jpeg" alt="Chuzo de Res" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Chuzo de Res</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Res</button></h3>
                     <span class="price">$33.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_cerdo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/plancha_cerdo.webp" alt="Plancha de Cerdo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Plancha de Cerdo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Cerdo</button></h3>
                     <span class="price">$31.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/chuzo_cerdo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/chuzo_cerdo.webp" alt="Chuzo de Cerdo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Chuzo de Cerdo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Cerdo</button></h3>
                     <span class="price">$31.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_pollo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/plancha_pollo.webp" alt="Plancha de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Plancha de Pollo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Pollo</button></h3>
                     <span class="price">$31.500</span>
                 </div>
             </article>
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/chuzo_pollo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/chuzo_pollo.webp" alt="Chuzo de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Chuzo de Pollo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Pollo</button></h3>
                     <span class="price">$31.500</span>
                 </div>
             </article>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="salchipapas" class="category-block">
             <h2 class="cat-title">🍟 Salchipapas</h2>
             <p class="cat-desc">Compuesto por 450gr de Papas a la Francesa, 2 Salchichas de muy buena calidad, 2 Huevos de Codorniz, Queso Mozzarella rallado sobre una cama de Lechuga finamente cortada, Cebolla Caramelizada y 2 rodajas de Tomate. ¡Las salsas las eliges tú!</p>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_mini.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_mini.webp" alt="Mini Salchipapas" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Mini Salchipapas</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mini Salchipapas</button></h3>
                     <p class="desc">Contiene 250gr de Papas a la Francesa, 1 Salchicha de muy buena calidad, 1 huevo de codorniz y Queso Mozzarella Rallado.</p>
                     <span class="price">$15.000</span>
                 </div>
             </article>
-            
+
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_sencilla.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_sencilla.webp" alt="Salchipapa Clásico" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Salchipapa Clásico</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Clásico</button></h3>
                     <p class="desc">Papas, salchicha ahumada, queso, huevo codorniz, cebolla caramelizada.</p>
                     <span class="price">$23.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_especial.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_especial.webp" alt="Salchipapa Especial: Carne" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Salchipapa Especial: Carne </h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Especial: Carne</button></h3>
                     <p class="desc">Con su proteína principal: Carne.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_pollo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_pollo.webp" alt="Salchipapa Especial: Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Salchipapa Especial: Pollo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Especial: Pollo</button></h3>
                     <p class="desc">Con su proteína principal: Pollo.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_chorizo.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_chorizo.webp" alt="Salchipapa Especial: Chorizo" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Salchipapa Especial: Chorizo</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Especial: Chorizo</button></h3>
                     <p class="desc">Con su proteína principal: Chorizo.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_tocineta.jpeg" alt="Salchipapa"></div>
+                <div class="photo-frame"><img src="img/salchi_tocineta.webp" alt="Salchipapa Especial: Tocineta" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Salchipapa Especial: Tocineta</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Especial: Tocineta</button></h3>
                     <p class="desc">Con su proteína principal: Tocineta.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="especiales" class="category-block">
             <h2 class="cat-title">⭐ Especiales</h2>
@@ -428,72 +450,71 @@
                 data-desc="Dos pisos, carne mechada, pollo mechado, vegetales, jamón, queso, tocineta."
                 data-label-1="Sencillo" data-price-1="$32.500"
                 data-label-2="Con Papas" data-price-2="$40.500">
-
-                <div class="photo-frame"><img src="img/clubhouse.jpeg" alt="Sandwich"></div>
+                <div class="photo-frame"><img src="img/clubhouse.webp" alt="Club House" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Club House</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Club House</button></h3>
                     <p class="desc">Sándwich de dos pisos con Carne desmechada, Pollo desmechado, Lechuga, Tomate Cebolla caramelizada, Jamón, Queso mozzarella y Tocineta.</p>
                     <div class="price-list">
                         <span class="price">$40.500</span>
-                        <p class="desc" style="margin: 10px 0 0 0; font-size: 0.9rem;">Sencillo: $32.500</p>
+                        <p class="desc price-note">Sencillo: $32.500</p>
                     </div>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/chilon.jpeg" alt="Chilon"></div>
+                <div class="photo-frame"><img src="img/chilon.webp" alt="Chilón" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Chilón</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chilón</button></h3>
                     <p class="desc">Carne desmechada, pico de gallo, guacamole, crema agria, jalapeño sobre papas.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/papas_ranch.jpeg" alt="Papas"></div>
+                <div class="photo-frame"><img src="img/papas_ranch.webp" alt="Papas Ranch" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Papas Ranch</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Papas Ranch</button></h3>
                     <p class="desc">Carne de solomo cortada y salteada con cebolla y pimentón, salchicha ranchera, queso costeño, aguacate, sobre una cama de papas a Francesa.</p>
                     <span class="price">$33.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/maicitos.jpeg" alt="Maicitos"></div>
+                <div class="photo-frame"><img src="img/maicitos.webp" alt="Maicitos" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Maicitos</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Maicitos</button></h3>
                     <p class="desc">Filete de Pollo Cortado, con Maíz, Tocineta, Crema de Leche, Crema de Maíz, Queso Mozzarella Rallado Sobre una cama de Papas a la Francesa.</p>
                     <span class="price">$34.500</span>
                 </div>
             </article>
 
             <article class="product-card">
-                <div class="photo-frame"><img src="img/burritos.jpeg" alt="Burritos"></div>
+                <div class="photo-frame"><img src="img/burritos.webp" alt="Burritos" width="600" height="600" loading="lazy" decoding="async"></div>
                 <div class="details">
-                    <h3>Burritos</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burritos</button></h3>
                     <p class="desc">Carne, Pollo o Mixto. Jamón, queso, tocineta, vegetales y papas.</p>
                     <span class="price">$34.500</span>
                 </div>
             </article>
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="pizzas" class="category-block">
             <h2 class="cat-title">🍕 Pizzas</h2>
-            <p class="cat-desc" style="font-size: 0.8rem;">Precios: Personal / Grande / Familiar</p>
+            <p class="cat-desc cat-desc--small">Precios: Personal / Grande / Familiar</p>
 
             <div class="pizza-grid">
-    
+                <!-- PENDIENTE: "data-tile" debería ser "data-title". Al corregirlo, la ventana
+                     mostrará "Pizza Clásica" en lugar de "CLÁSICA" (cambio visible). -->
                 <article class="pizza-card"
                     data-tile="Pizza Clásica"
                     data-desc="Mozzarella y Jamón."
                     data-p-personal="$33.000"
                     data-p-grande="$50.500"
                     data-p-familiar="$71.500">
-                    
                     <div class="pizza-info">
-                        <h4>Clásica</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Clásica</button></h3>
                         <p>Queso Mozzarella y Jamón.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -518,9 +539,8 @@
                     data-p-personal="$33.000"
                     data-p-grande="$50.500"
                     data-p-familiar="$71.500">
-
                     <div class="pizza-info">
-                        <h4>Jamaicana</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Jamaicana</button></h3>
                         <p>Queso Mozzarella y Bocadillo.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -536,9 +556,8 @@
                     data-p-personal="$38.000"
                     data-p-grande="$61.500"
                     data-p-familiar="$82.500">
-
                     <div class="pizza-info">
-                        <h4>Hawaiana</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Hawaiana</button></h3>
                         <p>Queso Mozarella, Jamón, Pollo, piña y Almibar.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -554,9 +573,8 @@
                     data-p-personal="$40.500"
                     data-p-grande="$66.500"
                     data-p-familiar="$87.500">
-
                     <div class="pizza-info">
-                        <h4>Granjera</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Granjera</button></h3>
                         <p>Queso Mozzarella, Jamón, Pollo, Champiñones, Pimentón y Maíz.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -572,9 +590,8 @@
                     data-p-personal="$40.500"
                     data-p-grande="$66.500"
                     data-p-familiar="$87.500">
-
                     <div class="pizza-info">
-                        <h4>Vegetariana</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Vegetariana</button></h3>
                         <p>Queso Mozzarella, Cebolla, Pimentón, Tomate Frito, Maíz, Champiñones.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -590,9 +607,8 @@
                     data-p-personal="$41.500"
                     data-p-grande="$68.000"
                     data-p-familiar="$89.500">
-
                     <div class="pizza-info">
-                        <h4>Ranchera</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Ranchera</button></h3>
                         <p>Queso Mozzarella, Carne y Pollo Asado, Tocineta, Pimentón, Salsa Picante.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -608,9 +624,8 @@
                     data-p-personal="$40.500"
                     data-p-grande="$66.500"
                     data-p-familiar="$87.500">
-
                     <div class="pizza-info">
-                        <h4>Mexicana</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mexicana</button></h3>
                         <p>Queso Mozzarella, Jamón, Carne Molida, Jalapeño y Cebolla.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -626,9 +641,8 @@
                     data-p-personal="$42.000"
                     data-p-grande="$70.000"
                     data-p-familiar="$91.000">
-
                     <div class="pizza-info">
-                        <h4>Colombiana</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Colombiana</button></h3>
                         <p>Queso Mozzarella, Jamón, Carne Molida, Champiñones, Maíz, Tocineta, Pimentón y Cebolla.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -644,9 +658,8 @@
                     data-p-personal="$44.000"
                     data-p-grande="$72.000"
                     data-p-familiar="$93.000">
-
                     <div class="pizza-info">
-                        <h4>Delicious Food</h4>
+                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Delicious Food</button></h3>
                         <p>Full equipada: Queso Mozarella, Jamón, Pollo, Tocineta, Champiñones, Maiz, Chorizo, Pimenton y Cebolla.</p>
                     </div>
                     <div class="pizza-price-box">
@@ -659,61 +672,59 @@
             </div>
 
             <div class="pizza-extras">
-                <h4>🥓 Adicionales</h4>
+                <h3>🥓 Adicionales</h3>
                 <p>Mozzarella, Jamón, Piña, Bocadillo, Pollo, Champiñones, Pimentón, Cebolla, Maíz, Tocineta, Carne Molida o Mechada, Chorizo, Salchicha.</p>
             </div>
 
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="postres" class="category-block">
             <h2 class="cat-title">🍰 Postres</h2>
             <p class="cat-desc">¡El final dulce perfecto! No te quedes con el antojo.</p>
 
-            <article class="product-card" style="border: 2px dashed var(--amarillo); background-color: #fffbf0;">
-                
-                <div class="photo-frame" style="position: relative;">
-                    <img src="img/postre2.jpeg" alt="Postre del Día" style="filter: brightness(0.95);">
-                    
-                    <div style="position: absolute; top: 5px; right: 5px; background: var(--amarillo); color: var(--negro); padding: 4px 4px; border-radius: 20px; font-weight: bold; font-size: 0.7rem; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+            <article class="product-card product-card--highlight">
+                <div class="photo-frame">
+                    <img src="img/postre2.webp" alt="Postre del Día" width="600" height="600" loading="lazy" decoding="async">
+                    <div class="today-badge">
                         ¡Hoy Tenemos! 👇
                     </div>
                 </div>
 
                 <div class="details">
-                    <h3>🎂 Pregunta por el Postre del Día</h3>
+                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">🎂 Pregunta por el Postre del Día</button></h3>
                     <p class="desc">
-                        Cada día preparamos algo delicioso y diferente. 
+                        Cada día preparamos algo delicioso y diferente.
                         <strong>¿Torta de chocolate? ¿Tres leches?</strong>
                         ¡Pregúntanos qué horneamos hoy!
                     </p>
-                    <span class="price" style="background-color: var(--negro); color: var(--amarillo);">Ver Opción de Hoy</span>
+                    <span class="price price--dark">Ver Opción de Hoy</span>
                 </div>
             </article>
 
         </section>
 
-        <div class="divider"></div>
+        <hr class="divider">
 
         <section id="bebidas" class="category-block">
             <h2 class="cat-title">🥤 Bebidas Refrescantes</h2>
-            
+
             <div class="drinks-grid">
-                <div class="drink-item" data-price="" data-title="Gaseosa"><i class="fas fa-wine-bottle"></i>Gaseosa</div>
-                <div class="drink-item" data-price="" data-tile="Agua Brisa"><i class="fas fa-tint"></i> Agua Brisa</div>
-                <div class="drink-item" data-price="" data-title="Mr tea"><i class="fas fa-leaf"></i> Mr Tea</div>
-                <div class="drink-item" data-price="" data-title="Jugos Hit"><i class="fas fa-wine-glass-alt"></i> Jugos Hit</div>
-                <div class="drink-item" data-price="" data-title="Cervezas"><i class="fas fa-beer"></i> Cervezas</div>
-                <div class="drink-item" data-price="" data-title="Gatorade"><i class="fas fa-bolt"></i> Gatorade</div>
-                <div class="drink-item" data-price="" data-title="Malta"><i class="fas fa-glass-whiskey"></i> Malta</div>
-                <div class="drink-item" data-price="" data-title=""><i class="fas fa-cocktail"></i> Bretaña</div>
+                <button type="button" class="drink-item" data-title="Gaseosa" aria-haspopup="dialog"><i class="fas fa-wine-bottle" aria-hidden="true"></i> Gaseosa</button>
+                <button type="button" class="drink-item" data-title="Agua Brisa" aria-haspopup="dialog"><i class="fas fa-tint" aria-hidden="true"></i> Agua Brisa</button>
+                <button type="button" class="drink-item" data-title="Mr tea" aria-haspopup="dialog"><i class="fas fa-leaf" aria-hidden="true"></i> Mr Tea</button>
+                <button type="button" class="drink-item" data-title="Jugos Hit" aria-haspopup="dialog"><i class="fas fa-wine-glass-alt" aria-hidden="true"></i> Jugos Hit</button>
+                <button type="button" class="drink-item" data-title="Cervezas" aria-haspopup="dialog"><i class="fas fa-beer" aria-hidden="true"></i> Cervezas</button>
+                <button type="button" class="drink-item" data-title="Gatorade" aria-haspopup="dialog"><i class="fas fa-bolt" aria-hidden="true"></i> Gatorade</button>
+                <button type="button" class="drink-item" data-title="Malta" aria-haspopup="dialog"><i class="fas fa-glass-whiskey" aria-hidden="true"></i> Malta</button>
+                <button type="button" class="drink-item" data-title="Bretaña" aria-haspopup="dialog"><i class="fas fa-cocktail" aria-hidden="true"></i> Bretaña</button>
             </div>
 
-            <div class="divider" style="margin: 30px 0; opacity: 0.5;"></div>
+            <hr class="divider divider--inner">
 
             <h2 class="cat-title">🧃 Jugos Naturales</h2>
-            
+
             <div class="juice-price-card">
                 <div class="price-option">
                     <span class="base">En Agua</span>
@@ -726,60 +737,54 @@
                 </div>
             </div>
 
-            <h3 style="text-align: center; margin-bottom: 15px; font-size: 1rem; color: #666;">Elige tu sabor favorito:</h3>
+            <h3 class="flavors-title">Elige tu sabor favorito:</h3>
 
             <div class="flavors-grid">
-                <span class="flavor-tag">Mora</span>
-                <span class="flavor-tag">Mango</span>
-                <span class="flavor-tag">Fresa</span>
-                <span class="flavor-tag">Guanábana</span>
-                <span class="flavor-tag">Maracuyá</span>
-                <span class="flavor-tag">Lulo</span>
-                <span class="flavor-tag special"><i class="fas fa-star" style="font-size: 0.8rem; color: gold;"></i> Milo</span>
-                <span class="flavor-tag special">Limonada Natural</span>
-                <span class="flavor-tag special">Limonada Cerezada</span>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Mora</button>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Mango</button>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Fresa</button>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Guanábana</button>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Maracuyá</button>
+                <button type="button" class="flavor-tag" aria-haspopup="dialog">Lulo</button>
+                <button type="button" class="flavor-tag special" aria-haspopup="dialog"><i class="fas fa-star" aria-hidden="true"></i> Milo</button>
+                <button type="button" class="flavor-tag special" aria-haspopup="dialog">Limonada Natural</button>
+                <button type="button" class="flavor-tag special" aria-haspopup="dialog">Limonada Cerezada</button>
             </div>
         </section>
 
     </main>
 
-    <a href="https://wa.me/573027569197" class="whatsapp-float" target="_blank">
-        <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/573027569197" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
+    <!-- Ventana de detalle: main.js la llena con los datos del producto elegido -->
     <div id="product-modal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="close-modal">&times;</button>
-            
-            <div class="modal-img-container">
-                <img src="" alt="Detalle Producto" id="modal-img">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+            <button type="button" class="close-modal" aria-label="Cerrar">&times;</button>
 
-                <i id="modal-icon" class=""></i>
+            <div class="modal-img-container">
+                <img src="img/logo.jpg" id="modal-img" alt="">
+                <i id="modal-icon" aria-hidden="true" hidden></i>
             </div>
-            
+
             <div class="modal-info">
                 <h3 id="modal-title">Nombre del Producto</h3>
                 <p id="modal-desc">Descripción detallada del producto aquí.</p>
-                
+
                 <div class="modal-footer" id="modal-standard-footer">
                     <span id="modal-price" class="price">$0.000</span>
-                    <a href="#" id="modal-whatsapp" class="modal-btn-ws" target="_blank">
-                        Pedir <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/573027569197" id="modal-whatsapp" class="modal-btn-ws" target="_blank" rel="noopener">
+                        Pedir <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     </a>
                 </div>
 
-                <div id="modal-multi-options" style="display: none; margin-top: 20px;">
-                    <p style="font-size: 0.9rem; color: #333; margin-bottom: 10px;">Selecciona una opción:</p>
-                    <div id="options-container" class="pizza-btn-container">
-                        <a href="#" id="btn-personal" class="size-btn">Personal <span class="btn-price"></span></a>
-                        <a href="#" id="btn-grande" class="size-btn">Grande <span class="btn-price"></span></a>
-                        <a href="#" id="btn-familiar" class="size-btn">Familiar <span class="btn-price"></span></a>
-                    </div>
-                </div>   
+                <div id="modal-multi-options" class="modal-options" hidden>
+                    <p>Selecciona una opción:</p>
+                    <div id="options-container" class="pizza-btn-container"></div>
+                </div>
             </div>
         </div>
     </div>
-
-    <script src="main.js"></script>
 </body>
 </html>

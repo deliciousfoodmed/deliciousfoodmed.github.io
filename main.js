@@ -1,178 +1,193 @@
-document.addEventListener('DOMContentLoaded', () => {
-    
-    // --- 0. FIX PARA IPHONE (Habilita el efecto de toque) ---
-    // Esta línea es OBLIGATORIA para que el CSS :active funcione en iOS
-    document.body.addEventListener('touchstart', function() {}, {passive: true}); 
+// main.js se carga con "defer": cuando se ejecuta, el HTML ya está listo.
 
-    // --- 1. PRE-CARGAR IMÁGENES ---
-    const preloadImages = () => {
-        const images = document.querySelectorAll('.product-card img');
-        images.forEach(img => {
-            const preloader = new Image();
-            preloader.src = img.src;
+const PHONE_NUMBER = '573027569197';
+const FALLBACK_IMG = 'img/logo.jpg';
+const DEFAULT_DRINK_ICON = 'fas fa-glass-whiskey'; // Para sabores sin ícono propio (Mora, Mango...)
+
+const whatsappLink = (mensaje) => `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+
+// --- 1. FIX PARA IPHONE ---
+// Necesario para que el efecto CSS :active funcione al tocar en iOS
+document.body.addEventListener('touchstart', () => {}, { passive: true });
+
+// --- 2. IMÁGENES ROTAS: mostrar el logo en su lugar ---
+const ponerLogo = (img) => {
+    if (img.classList.contains('img-fallback')) return; // Evita un bucle si el logo también falla
+    img.classList.add('img-fallback');
+    img.src = FALLBACK_IMG;
+};
+
+// Los errores de imagen no "burbujean", por eso se escuchan en fase de captura
+document.addEventListener('error', (e) => {
+    if (e.target instanceof HTMLImageElement) ponerLogo(e.target);
+}, true);
+
+// Imágenes que fallaron antes de que cargara este archivo
+document.querySelectorAll('img[src]').forEach((img) => {
+    if (img.complete && img.naturalHeight === 0) ponerLogo(img);
+});
+
+// --- 3. NAVEGACIÓN: resaltar la categoría visible ---
+const initScrollSpy = () => {
+    const navScroll = document.querySelector('.nav-scroll');
+    const navLinks = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.category-block');
+    let lastId = '';
+    let pendiente = false;
+
+    const actualizar = () => {
+        pendiente = false;
+        const posicion = window.scrollY + 180;
+        let current = '';
+
+        sections.forEach((section) => {
+            const inicio = section.offsetTop;
+            if (posicion >= inicio && posicion < inicio + section.clientHeight) current = section.id;
+        });
+
+        if (current === lastId) return;
+        lastId = current;
+
+        navLinks.forEach((link) => {
+            const activo = link.hash === `#${current}`;
+            link.classList.toggle('active', activo);
+            if (!activo) {
+                link.removeAttribute('aria-current');
+                return;
+            }
+            link.setAttribute('aria-current', 'true');
+            navScroll.scrollTo({
+                left: link.offsetLeft - navScroll.offsetWidth / 2 + link.offsetWidth / 2,
+                behavior: 'smooth',
+            });
         });
     };
-    preloadImages(); 
 
-    // --- 2. LÓGICA DE NAVEGACIÓN (SCROLL SPY) ---
-    const navLinks = document.querySelectorAll('.nav-item');
-    const sections = document.querySelectorAll('section');
-    const navScrollContainer = document.querySelector('.nav-scroll');
-    let lastId = '';
+    // Como máximo un cálculo por cuadro de pantalla, para que el scroll sea fluido
+    window.addEventListener('scroll', () => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(actualizar);
+    }, { passive: true });
+};
 
-    const onScroll = () => {
-        let current = '';
-        const scrollPosition = window.scrollY + 180;
+// --- 4. VENTANA DE PRODUCTO ---
+const obtenerOpciones = ({ dataset }) => {
+    const opciones = [
+        { label: 'Personal', price: dataset.pPersonal },
+        { label: 'Grande', price: dataset.pGrande },
+        { label: 'Familiar', price: dataset.pFamiliar },
+    ];
+    for (let i = 1; i <= 3; i++) {
+        opciones.push({ label: dataset[`label-${i}`], price: dataset[`price-${i}`] });
+    }
+    return opciones.filter(({ label, price }) => label && price);
+};
 
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
-        });
+const initModal = () => {
+    const modal = document.getElementById('product-modal');
+    const dialog = modal.querySelector('.modal-content');
+    const modalImg = document.getElementById('modal-img');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalPrice = document.getElementById('modal-price');
+    const modalWs = document.getElementById('modal-whatsapp');
+    const standardFooter = document.getElementById('modal-standard-footer');
+    const multiOptions = document.getElementById('modal-multi-options');
+    const optionsContainer = document.getElementById('options-container');
+    let botonOrigen = null;
 
-        if (current !== lastId) {
-            lastId = current;
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                    const containerWidth = navScrollContainer.offsetWidth;
-                    const linkLeft = link.offsetLeft;
-                    const linkWidth = link.offsetWidth;
-                    const scrollTarget = linkLeft - (containerWidth / 2) + (linkWidth / 2);
-                    navScrollContainer.scrollTo({ left: scrollTarget, behavior: 'smooth' });
-                }
-            });
+    const crearBotonOpcion = (title, { label, price }) => {
+        const btn = document.createElement('a');
+        btn.className = 'size-btn';
+        btn.href = whatsappLink(`Hola, quiero pedir: ${title} - Opción: ${label} (${price})`);
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+
+        const precio = document.createElement('span');
+        precio.className = 'btn-price';
+        precio.textContent = price;
+
+        btn.append(`${label} `, precio);
+        return btn;
+    };
+
+    const abrirModal = (item) => {
+        const title = item.dataset.title
+            || item.querySelector('h3')?.innerText.trim()
+            || item.innerText.trim().split('\n')[0];
+        const desc = item.dataset.desc || item.querySelector('.desc')?.textContent.trim() || '';
+
+        // Foto para los platos, ícono gigante para bebidas y sabores
+        const usaIcono = item.matches('.drink-item, .flavor-tag');
+        modalImg.hidden = usaIcono;
+        modalIcon.hidden = !usaIcono;
+        modalImg.removeAttribute('src'); // Evita ver por un instante la foto anterior
+        if (usaIcono) {
+            modalIcon.className = item.querySelector('i')?.className || DEFAULT_DRINK_ICON;
+        } else {
+            modalImg.classList.remove('img-fallback');
+            modalImg.src = item.querySelector('img')?.src || FALLBACK_IMG;
+            modalImg.alt = title;
+        }
+
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+
+        // Varios tamaños u opciones, o un solo precio
+        const opciones = obtenerOpciones(item);
+        const tieneOpciones = opciones.length > 0;
+        standardFooter.hidden = tieneOpciones;
+        multiOptions.hidden = !tieneOpciones;
+        if (tieneOpciones) {
+            optionsContainer.replaceChildren(...opciones.map((opcion) => crearBotonOpcion(title, opcion)));
+        } else {
+            modalPrice.textContent = item.querySelector('.price')?.textContent || 'Consultar';
+            modalWs.href = whatsappLink(`Hola, me gustaría pedir: ${title}`);
+        }
+
+        botonOrigen = item.matches('button') ? item : item.querySelector('.card-btn');
+        modal.classList.add('active');
+        dialog.scrollTop = 0;
+        dialog.focus({ preventScroll: true });
+    };
+
+    const cerrarModal = () => {
+        modal.classList.remove('active');
+        botonOrigen?.focus({ preventScroll: true });
+    };
+
+    // Mantiene el tabulador dentro de la ventana mientras está abierta
+    const retenerFoco = (e) => {
+        const controles = [...dialog.querySelectorAll('a[href], button')]
+            .filter((el) => el.getClientRects().length > 0);
+        const primero = controles[0];
+        const ultimo = controles[controles.length - 1];
+        const actual = document.activeElement;
+
+        if (e.shiftKey && (actual === primero || actual === dialog)) {
+            e.preventDefault();
+            ultimo.focus();
+        } else if (!e.shiftKey && actual === ultimo) {
+            e.preventDefault();
+            primero.focus();
         }
     };
-    window.addEventListener('scroll', onScroll);
 
-    // --- 3. MANEJO DE IMÁGENES ROTAS ---
-    const ponerLogo = (img) => {
-        img.src = 'img/logo.jpg'; 
-        img.style.objectFit = 'contain';
-        img.style.padding = '8px';
-        img.style.backgroundColor = '#fff';
-        img.onerror = null;
-    };
-    document.querySelectorAll('img').forEach(img => {
-        img.onerror = () => ponerLogo(img);
-        if (img.complete && img.naturalHeight === 0) ponerLogo(img);
+    document.querySelectorAll('.product-card, .pizza-card, .drink-item, .flavor-tag, .mini-card, .reference-card')
+        .forEach((item) => item.addEventListener('click', () => abrirModal(item)));
+
+    modal.querySelector('.close-modal').addEventListener('click', cerrarModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) cerrarModal();
     });
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') cerrarModal();
+        if (e.key === 'Tab') retenerFoco(e);
+    });
+};
 
-    // --- 4. MODAL DE PRODUCTO ---
-    const modal = document.getElementById('product-modal');
-    if (modal) {
-        const clickableItems = document.querySelectorAll('.product-card, .pizza-card, .drink-item, .flavor-tag, .mini-card, .reference-card');
-        
-        clickableItems.forEach(item => {
-            item.style.cursor = 'pointer';
-
-            item.addEventListener('click', (e) => {
-                if(e.target.closest('button') || e.target.closest('a')) return;
-
-                const modalImg = document.getElementById('modal-img');
-                const modalIcon = document.getElementById('modal-icon');
-                const modalTitle = document.getElementById('modal-title');
-                const modalDesc = document.getElementById('modal-desc');
-
-                // Limpiar imagen anterior (Pantalla blanca momentánea)
-                if (modalImg) modalImg.src = ''; 
-
-                // Lógica visual (Foto vs Ícono)
-                // MODIFICADO: Ahora incluye 'flavor-tag' en la condición
-                if (item.classList.contains('drink-item') || item.classList.contains('flavor-tag')) {
-                    
-                    // Ocultamos la etiqueta de imagen normal
-                    if(modalImg) modalImg.style.display = 'none';
-                    
-                    // Mostramos el contenedor del ícono gigante
-                    if(modalIcon) {
-                        modalIcon.style.display = 'flex';
-                        
-                        // Buscamos si el elemento ya tiene un ícono adentro (ej. Cervezas o Milo con su estrella)
-                        const existingIcon = item.querySelector('i');
-                        
-                        if (existingIcon) {
-                             // Si tiene ícono, usamos ese mismo
-                             modalIcon.className = existingIcon.className;
-                        } else {
-                             // Si NO tiene ícono (ej. Mora, Mango), usamos un vaso de jugo genérico
-                             // Puedes cambiar 'fas fa-glass-whiskey' por otro que te guste de FontAwesome
-                             modalIcon.className = 'fas fa-glass-whiskey'; 
-                        }
-                    }
-                } else {
-                    // Lógica para Hamburguesas, Pizzas, etc. (Se mantiene igual)
-                    if(modalIcon) modalIcon.style.display = 'none';
-                    if(modalImg) {
-                        modalImg.style.display = 'block';
-                        const imgInCard = item.querySelector('img');
-                        modalImg.src = imgInCard ? imgInCard.src : 'img/logo.jpg';
-                    }
-                }
-
-                let title = item.getAttribute('data-title') || item.querySelector('h3')?.textContent || item.innerText.split('\n')[0].trim();
-                let desc = item.getAttribute('data-desc') || item.querySelector('.desc')?.textContent || '';
-                
-                if(modalTitle) modalTitle.textContent = title;
-                if(modalDesc) modalDesc.textContent = desc;
-
-                let opciones = [];
-                const PHONE_NUMBER = '573027569197'; 
-
-                if (item.classList.contains('pizza-card')) {
-                    const pPersonal = item.getAttribute('data-p-personal');
-                    const pGrande = item.getAttribute('data-p-grande');
-                    const pFamiliar = item.getAttribute('data-p-familiar');
-                    if(pPersonal) opciones.push({ label: 'Personal', price: pPersonal });
-                    if(pGrande)   opciones.push({ label: 'Grande', price: pGrande });
-                    if(pFamiliar) opciones.push({ label: 'Familiar', price: pFamiliar });
-                }
-                else if (item.hasAttribute('data-label-1')) {
-                    for (let i = 1; i <= 3; i++) {
-                        let label = item.getAttribute(`data-label-${i}`);
-                        let price = item.getAttribute(`data-price-${i}`);
-                        if (label && price) opciones.push({ label: label, price: price });
-                    }
-                }
-
-                const multiOptionsContainer = document.getElementById('modal-multi-options');
-                const optionsWrapper = document.getElementById('options-container');
-                const standardFooter = document.getElementById('modal-standard-footer');
-                const modalPrice = document.getElementById('modal-price');
-                const modalWs = document.getElementById('modal-whatsapp');
-
-                if (opciones.length > 0) {
-                    standardFooter.style.display = 'none';
-                    multiOptionsContainer.style.display = 'block';
-                    optionsWrapper.innerHTML = '';
-                    opciones.forEach(opt => {
-                        const btn = document.createElement('a');
-                        btn.className = 'size-btn';
-                        btn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(`Hola, quiero pedir: ${title} - Opción: ${opt.label} (${opt.price})`)}`;
-                        btn.target = '_blank';
-                        btn.innerHTML = `${opt.label} <span class="btn-price">${opt.price}</span>`;
-                        optionsWrapper.appendChild(btn);
-                    });
-                } else {
-                    multiOptionsContainer.style.display = 'none';
-                    standardFooter.style.display = 'flex';
-                    let price = item.getAttribute('data-price') || item.querySelector('.price')?.textContent || 'Consultar';
-                    if(modalPrice) modalPrice.textContent = price;
-                    let mensaje = `Hola, me gustaría pedir: ${title}`;
-                    if(modalWs) modalWs.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(mensaje)}`;
-                }
-
-                modal.classList.add('active');
-            });
-        });
-
-        const closeModalBtn = document.querySelector('.close-modal');
-        const cerrarModal = () => modal.classList.remove('active');
-        if(closeModalBtn) closeModalBtn.addEventListener('click', cerrarModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
-    }
-});
+initScrollSpy();
+initModal();
