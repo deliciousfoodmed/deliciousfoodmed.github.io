@@ -978,7 +978,7 @@
       "id": "burger-hawaiana",
       "idAutomatico": "404623c4-166d-4f64-8e53-850ee6918ff5",
       "nombre": "Burger Hawaiana",
-      "disponible": true,
+      "disponible": false,
       "precio": 26900,
       "opciones": [],
       "descripcion": "Carne de croqueta y piña en almíbar.",
@@ -1090,6 +1090,16 @@
       "opciones": [],
       "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
       "iconos": "burger star cheese",
+      "eligeDe": []
+    },
+    {
+      "idAutomatico": "4634af55-3955-42d9-94d2-008189b16f59",
+      "nombre": "Burger de Prueba",
+      "disponible": true,
+      "precio": 30000,
+      "opciones": [],
+      "descripcion": "ejemplo",
+      "foto": "img/productos/d44a3a4269bae0c6908ca399.jpg",
       "eligeDe": []
     }
   ]
