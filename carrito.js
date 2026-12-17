@@ -1,4 +1,5 @@
-// Catálogo, carrito y envío del pedido a WhatsApp. Usa los datos de config.js
+// Catálogo, carrito y envío del pedido a WhatsApp. Usa los datos de config.js.
+// main.js llama a iniciarCarrito() cuando la carta ya está dibujada (carta.js)
 
 const CLAVE_CARRITO = 'deliciousfood-carrito';
 const CANTIDAD_MAXIMA = 99;
@@ -6,12 +7,7 @@ const CANTIDAD_MAXIMA = 99;
 // --- 1. UTILIDADES ---
 const formatoPesos = (valor) => `$${String(valor).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 
-// "$24.900" -> 24900. Si no hay un valor ("Consultar"), devuelve null: precio por confirmar
-const leerPrecio = (texto) => {
-    const valor = /\$\s*([\d.]+)/.exec(texto || '');
-    return valor ? Number(valor[1].replace(/\./g, '')) : null;
-};
-
+// null = precio por confirmar
 const textoPrecio = (valor) => (valor === null ? 'Por confirmar' : formatoPesos(valor));
 
 const whatsappLink = (mensaje) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
@@ -30,60 +26,41 @@ const crearBoton = (className, texto, accion, descripcion) => {
     return boton;
 };
 
-// --- 2. CATÁLOGO: se arma leyendo los productos de index.html ---
 const limpiar = (texto) => (texto || '').replace(/\s+/g, ' ').trim();
 
-const leerProducto = (item) => {
-    const { dataset } = item;
-    const seccion = item.closest('.category-block').id;
-    const precio = leerPrecio(item.querySelector('.price')?.textContent);
-    const salsas = CONFIG.salsas.find(({ secciones }) => secciones.includes(seccion));
-
-    // Opciones: data-label-1, data-label-2... El precio de cada una (data-price-1) solo
-    // hace falta si es distinto al de la tarjeta
-    const opciones = [];
-    for (let i = 1; dataset[`label-${i}`]; i++) {
-        opciones.push({ label: dataset[`label-${i}`], precio: leerPrecio(dataset[`price-${i}`]) ?? precio });
-    }
-
-    return {
-        nombre: dataset.title || limpiar((item.querySelector('h3') || item).textContent),
-        descripcion: dataset.desc || limpiar(item.querySelector('.desc:not(.price-note), .pizza-info p')?.textContent),
-        precio,
-        opciones,
-        // data-elige="2" data-elige-de="A|B|C": el cliente debe escoger 2 de la lista
-        elige: Number(dataset.elige) || 0,
-        eligeDe: dataset.eligeDe?.split('|') || [],
-        salsas: salsas?.lista || [],
-        tituloSalsas: salsas?.titulo,
-        botonTodas: Boolean(salsas?.botonTodas),
-        adiciones: CONFIG.adiciones[seccion] || [],
-        esBebida: seccion === 'bebidas',
-    };
-};
-
-const catalogo = new Map();      // nombre -> producto
+// --- 2. CATÁLOGO: los productos que se pueden pedir ---
+const catalogo = new Map();      // id -> producto
 const productoDe = new Map();    // tarjeta HTML -> producto
 
-document.querySelectorAll('.product-card, .pizza-card, .mini-card, .drink-item, .flavor-tag').forEach((item) => {
-    if (item.hasAttribute('data-consulta')) return; // No se pide por el carrito (Postre del Día)
-    const producto = leerProducto(item);
-    catalogo.set(producto.nombre, producto);
-    productoDe.set(item, producto);
-});
+// carta.js ya leyó los productos; aquí se les suman las salsas y adiciones de su sección (config.js)
+const armarCatalogo = () => {
+    fichaDe.forEach((ficha, tarjeta) => {
+        if (!ficha.sePide) return;
+        const salsas = CONFIG.salsas.find(({ secciones }) => secciones.includes(ficha.seccion));
+        const producto = {
+            ...ficha,
+            salsas: salsas?.lista || [],
+            tituloSalsas: salsas?.titulo,
+            botonTodas: Boolean(salsas?.botonTodas),
+            adiciones: CONFIG.adiciones[ficha.seccion] || [],
+        };
+        catalogo.set(producto.id, producto);
+        productoDe.set(tarjeta, producto);
+    });
 
-catalogo.set(CONFIG.papitas.nombre, {
-    ...CONFIG.papitas, descripcion: '', opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [], esBebida: false,
-});
+    catalogo.set(CONFIG.papitas.id, {
+        ...CONFIG.papitas, opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [],
+    });
+};
 
 // --- 3. CARRITO ---
 // Cada línea guarda qué se pidió; los precios se toman siempre del catálogo actual
-const nuevaLinea = (nombre, datos = {}) => ({
-    nombre, opcion: '', elecciones: [], salsas: [], adiciones: [], cantidad: 1, ...datos,
+const nuevaLinea = (id, datos = {}) => ({
+    id, opcion: '', elecciones: [], salsas: [], adiciones: [], cantidad: 1, ...datos,
 });
 
-const precioUnitario = ({ nombre, opcion, adiciones }) => {
-    const producto = catalogo.get(nombre);
+const precioUnitario = ({ id, opcion, adiciones }) => {
+    const producto = catalogo.get(id);
     const base = opcion ? producto.opciones.find(({ label }) => label === opcion).precio : producto.precio;
     if (base === null) return null;
     return producto.adiciones
@@ -91,35 +68,35 @@ const precioUnitario = ({ nombre, opcion, adiciones }) => {
         .reduce((suma, adicion) => suma + adicion.precio, base);
 };
 
-// Descarta lo guardado que ya no exista en la carta (producto eliminado, salsa retirada...)
+// Descarta lo guardado que ya no exista en la carta (producto eliminado o agotado, salsa retirada...)
 const validarLinea = (linea) => {
-    const producto = catalogo.get(linea?.nombre);
-    if (!producto || !(linea.cantidad >= 1 && linea.cantidad <= CANTIDAD_MAXIMA)) return null;
+    const producto = catalogo.get(linea?.id);
+    if (!producto || producto.disponible === false || !(linea.cantidad >= 1 && linea.cantidad <= CANTIDAD_MAXIMA)) return null;
 
     const opcionValida = producto.opciones.length
         ? producto.opciones.some(({ label }) => label === linea.opcion)
         : !linea.opcion;
-    const elecciones = producto.eligeDe.filter((x) => linea.elecciones?.includes(x));
+    const elecciones = producto.eligeDe.filter((x) => aLista(linea.elecciones).includes(x));
     if (!opcionValida || elecciones.length !== producto.elige) return null;
 
-    return nuevaLinea(linea.nombre, {
+    return nuevaLinea(linea.id, {
         opcion: linea.opcion,
         elecciones,
-        salsas: producto.salsas.filter((x) => linea.salsas?.includes(x)),
-        adiciones: producto.adiciones.map((x) => x.nombre).filter((x) => linea.adiciones?.includes(x)),
+        salsas: producto.salsas.filter((x) => aLista(linea.salsas).includes(x)),
+        adiciones: producto.adiciones.map((x) => x.nombre).filter((x) => aLista(linea.adiciones).includes(x)),
         cantidad: Math.floor(linea.cantidad),
     });
 };
 
 const leerCarritoGuardado = () => {
     try {
-        return JSON.parse(localStorage.getItem(CLAVE_CARRITO) || '[]').map(validarLinea).filter(Boolean);
+        return aLista(JSON.parse(localStorage.getItem(CLAVE_CARRITO)));
     } catch {
         return []; // Navegación privada o datos dañados: se empieza con el carrito vacío
     }
 };
 
-let carrito = leerCarritoGuardado();
+let carrito = [];
 
 const resumenCarrito = () => {
     let total = 0;
@@ -136,8 +113,8 @@ const resumenCarrito = () => {
 
 const textoPorConfirmar = (n) => `+ ${n} ${n === 1 ? 'producto' : 'productos'} con precio por confirmar`;
 
-const detallesLinea = ({ nombre, elecciones, salsas, adiciones }) => {
-    const producto = catalogo.get(nombre);
+const detallesLinea = ({ id, elecciones, salsas, adiciones }) => {
+    const producto = catalogo.get(id);
     const detalles = [];
     if (elecciones.length) detalles.push(`Con: ${elecciones.join(' y ')}`);
     if (producto.salsas.length) {
@@ -149,7 +126,10 @@ const detallesLinea = ({ nombre, elecciones, salsas, adiciones }) => {
     return detalles;
 };
 
-const tituloLinea = ({ nombre, opcion }) => (opcion ? `${nombre} - ${opcion}` : nombre);
+const tituloLinea = ({ id, opcion }) => {
+    const { nombre } = catalogo.get(id);
+    return opcion ? `${nombre} - ${opcion}` : nombre;
+};
 
 const actualizarCarrito = () => {
     try {
@@ -158,12 +138,37 @@ const actualizarCarrito = () => {
     pintarCarrito();
 };
 
+// Devuelve false si el producto se agotó mientras el cliente lo miraba
 const agregarAlCarrito = (linea) => {
+    if (!validarLinea(linea)) return false;
     const clave = ({ cantidad, ...resto }) => JSON.stringify(resto);
     const igual = carrito.find((otra) => clave(otra) === clave(linea));
     if (igual) igual.cantidad = Math.min(igual.cantidad + linea.cantidad, CANTIDAD_MAXIMA);
     else carrito.push(linea);
     actualizarCarrito();
+    return true;
+};
+
+// Saca del pedido lo que ya no se puede pedir y le cuenta al cliente qué se quitó
+const quitarNoDisponibles = () => {
+    const quitados = carrito.filter((linea) => !validarLinea(linea))
+        .map((linea) => catalogo.get(linea?.id)?.nombre || 'un producto que ya no está en la carta');
+    // Se conservan las mismas líneas, no copias: los botones "−" y "+" ya dibujados apuntan a ellas
+    carrito = carrito.filter((linea) => {
+        const valida = validarLinea(linea);
+        if (valida) Object.assign(linea, valida);
+        return valida;
+    });
+    if (!quitados.length) return;
+
+    actualizarCarrito();
+    if (!panel.querySelector('[data-paso="confirmar"]').hidden) prepararEnvio();
+    const texto = `Quitamos de tu pedido: ${[...new Set(quitados)].join(', ')}. Ya no está disponible.`;
+    panel.querySelectorAll('[data-quitados]').forEach((x) => {
+        x.textContent = texto;
+        x.hidden = false;
+    });
+    mostrarAviso(texto);
 };
 
 // Con cantidad 0 la línea sale del pedido
@@ -262,13 +267,13 @@ const pintarCarrito = () => {
 // --- 7. SUGERENCIAS ANTES DE ENVIAR ---
 // Cada producto muestra "Añadir" o, si ya está en el pedido, los botones de cantidad
 const pintarSugerencias = () => {
-    const filaSugerencia = ({ nombre, opcion = '' }) => {
-        const linea = carrito.find((x) => x.nombre === nombre && x.opcion === opcion);
-        const titulo = tituloLinea({ nombre, opcion });
+    const filaSugerencia = ({ id, opcion = '' }) => {
+        const linea = carrito.find((x) => x.id === id && x.opcion === opcion);
+        const titulo = tituloLinea({ id, opcion });
         const fila = crear('div', { className: `suggest-row${linea ? ' added' : ''}` },
             crear('div', { className: 'suggest-info' },
                 crear('span', {}, titulo),
-                crear('span', { className: 'btn-price' }, textoPrecio(precioUnitario(nuevaLinea(nombre, { opcion }))))));
+                crear('span', { className: 'btn-price' }, textoPrecio(precioUnitario(nuevaLinea(id, { opcion }))))));
         fila.dataset.sugerencia = titulo;
 
         // Tras cada cambio se vuelve a dibujar todo: la lista, el total y el mensaje de WhatsApp
@@ -290,7 +295,7 @@ const pintarSugerencias = () => {
             fila.append(cantidad);
         } else {
             fila.append(crearBoton('add-btn', 'Añadir', () => {
-                agregarAlCarrito(nuevaLinea(nombre, { opcion }));
+                agregarAlCarrito(nuevaLinea(id, { opcion }));
                 redibujar(true);
             }, `Añadir ${titulo}`));
         }
@@ -299,7 +304,7 @@ const pintarSugerencias = () => {
 
     document.getElementById('sugerencia-papitas').replaceChildren(filaSugerencia(CONFIG.papitas));
     document.getElementById('sugerencia-bebidas').replaceChildren(
-        ...CONFIG.bebidasSugeridas.filter(({ nombre, opcion }) => validarLinea(nuevaLinea(nombre, { opcion }))).map(filaSugerencia));
+        ...CONFIG.bebidasSugeridas.filter(({ id, opcion }) => validarLinea(nuevaLinea(id, { opcion }))).map(filaSugerencia));
 };
 
 // --- 8. MENSAJE DE WHATSAPP ---
@@ -406,6 +411,9 @@ panel.addEventListener('click', (e) => {
     const destino = e.target.closest('[data-ir-a]')?.dataset.irA;
     if (destino) irAPaso(destino);
 });
+panel.addEventListener('close', () => {
+    panel.querySelectorAll('[data-quitados]').forEach((x) => { x.hidden = true; });
+});
 document.getElementById('vaciar-carrito').addEventListener('click', () => {
     if (!window.confirm('¿Quieres quitar todos los productos de tu pedido?')) return;
     carrito = [];
@@ -421,4 +429,11 @@ document.getElementById('pedido-nuevo').addEventListener('click', () => {
 
 validarFormulario();
 ajustarFormulario();
-pintarCarrito();
+
+// --- 11. ARRANQUE ---
+const iniciarCarrito = () => {
+    armarCatalogo();
+    carrito = leerCarritoGuardado();
+    quitarNoDisponibles();
+    pintarCarrito();
+};

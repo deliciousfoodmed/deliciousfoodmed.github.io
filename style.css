@@ -289,6 +289,16 @@ body {
 .product-card--vertical .card-actions { flex-direction: column; align-items: stretch; }
 .product-card--vertical .add-btn { position: static; width: 100%; box-shadow: none; }
 
+/* Producto agotado ("disponible": false en data/productos.json) */
+.agotado { cursor: not-allowed; }
+:is(.agotado .photo-frame, .reference-card.agotado > img) { filter: grayscale(1); opacity: 0.6; }
+.agotado .add-btn:disabled { background: #e2e2e2; color: #4a4a4a; cursor: not-allowed; transform: none; }
+button.agotado, button.agotado:hover { border-color: var(--linea); background: #ececec; color: #4a4a4a; }
+button.agotado::after { content: 'Agotado'; }
+
+/* Aviso dentro del pedido: "Quitamos de tu pedido..." */
+.order-notice { margin-bottom: 15px; padding: 12px 15px; border-radius: 12px; background: #fff3cd; color: #5c4400; font-weight: 600; }
+
 /* Tarjeta destacada (Postre del Día) */
 .product-card--highlight .price {
     align-self: flex-start;

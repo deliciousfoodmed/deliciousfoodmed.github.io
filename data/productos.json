@@ -1,0 +1,1064 @@
+{
+  "entradas": [
+    {
+      "id": "nachos-duo",
+      "nombre": "Nachos Dúo",
+      "disponible": true,
+      "descripcion": "Con salsa de queso y guacamole.",
+      "iconos": "cheese pepper-hot leaf"
+    },
+    {
+      "id": "bastones-de-queso",
+      "nombre": "Bastones de Queso",
+      "disponible": true,
+      "descripcion": "Acompañados de mermelada de mora.",
+      "iconos": "bread-slice cheese cheese"
+    },
+    {
+      "id": "dip-de-pimenton",
+      "nombre": "Dip de Pimentón",
+      "disponible": true,
+      "descripcion": "Dip de queso crema con mermelada de pimentón sobre una base de galleta salada.",
+      "iconos": "pepper-hot cookie-bite cheese"
+    },
+    {
+      "id": "chori-bocados",
+      "nombre": "Chori-bocados",
+      "disponible": true,
+      "descripcion": "Rodajas de chorizo de cerdo acompañado de arepitas y limón.",
+      "iconos": "bacon lemon lemon"
+    }
+  ],
+  "hamburguesas": [
+    {
+      "id": "burger-de-carne",
+      "nombre": "Burger de Carne",
+      "disponible": true,
+      "precio": 24900,
+      "descripcion": "Croqueta de carne 120gr (molida 100% de res).",
+      "foto": "img/productos/burger_carne.webp"
+    },
+    {
+      "id": "burger-hawaiana",
+      "nombre": "Burger Hawaiana",
+      "disponible": true,
+      "precio": 26900,
+      "descripcion": "Carne de croqueta y piña en almíbar.",
+      "foto": "img/productos/burger_hawaiana.webp"
+    },
+    {
+      "id": "burger-doble-delicious",
+      "nombre": "Burger Doble Delicious",
+      "disponible": true,
+      "precio": 44500,
+      "descripcion": "2 hamburguesas de carne; una sobre otra.",
+      "foto": "img/productos/burger_doble_delicious.webp"
+    },
+    {
+      "id": "burger-delicious-food",
+      "nombre": "Burger Delicious Food",
+      "disponible": true,
+      "precio": 54900,
+      "descripcion": "La Bestia: Contiene Croqueta de Carne, Filete de Pollo, Carne Mechada y Chuleta Ahumada.",
+      "foto": "img/productos/burger_delicious.webp",
+      "etiqueta": "★ 4 PROTEÍNAS EN 1 ★"
+    },
+    {
+      "id": "burger-ranchera",
+      "nombre": "Burger Ranchera",
+      "disponible": true,
+      "precio": 29500,
+      "descripcion": "Filete de Solomo cortado y salteado con Cebolla Caramelizada",
+      "iconos": "burger fire carrot"
+    },
+    {
+      "id": "burger-de-mechada",
+      "nombre": "Burger de Mechada",
+      "disponible": true,
+      "precio": 29500,
+      "descripcion": "Deliciosa carne mechada.",
+      "foto": "img/productos/burger_mechada.webp"
+    },
+    {
+      "id": "burger-de-pollo",
+      "nombre": "Burger de Pollo",
+      "disponible": true,
+      "precio": 29000,
+      "descripcion": "Filete de pollo a la plancha.",
+      "iconos": "drumstick-bite burger leaf"
+    },
+    {
+      "id": "burger-de-chuleta",
+      "nombre": "Burger de Chuleta",
+      "disponible": true,
+      "precio": 30500,
+      "descripcion": "Chuleta ahumada.",
+      "foto": "img/productos/burger_chuleta.webp"
+    },
+    {
+      "id": "burger-mixta",
+      "nombre": "Burger Mixta",
+      "disponible": true,
+      "precio": 42000,
+      "descripcion": "Elige 2 Proteínas entre (Croqueta de Carne, Filete de pollo, Chuleta, Carne Desmechada o Solomo).",
+      "iconos": "burger bacon drumstick-bite",
+      "elige": 2,
+      "eligeDe": [
+        "Croqueta de Carne",
+        "Filete de Pollo",
+        "Chuleta",
+        "Carne Desmechada",
+        "Solomo"
+      ]
+    },
+    {
+      "id": "burger-mexicana",
+      "nombre": "Burger Mexicana",
+      "disponible": true,
+      "precio": 27500,
+      "descripcion": "Carne de Croqueta, Picante, Jalapeño y aguacate.",
+      "foto": "img/productos/burger_mexicana.webp"
+    },
+    {
+      "id": "burger-junior",
+      "nombre": "Burger Junior",
+      "disponible": true,
+      "precio": 18900,
+      "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
+      "iconos": "burger star cheese"
+    }
+  ],
+  "perros-tipos": [
+    {
+      "id": "perro-tipo-i",
+      "nombre": "Tipo I",
+      "disponible": true,
+      "descripcion": "Tocineta, maíz, cebolla, zanahoria, ripio y salsas.",
+      "foto": "img/productos/perro_tipo_1.webp"
+    },
+    {
+      "id": "perro-tipo-ii",
+      "nombre": "Tipo II",
+      "disponible": true,
+      "descripcion": "Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.",
+      "foto": "img/productos/perro_tipo_2.webp"
+    }
+  ],
+  "perros": [
+    {
+      "id": "hot-dog-aleman",
+      "nombre": "Hot Dog Alemán",
+      "disponible": true,
+      "precio": 21500,
+      "opciones": [
+        {
+          "nombre": "Tipo I"
+        },
+        {
+          "nombre": "Tipo II"
+        }
+      ],
+      "descripcion": "Salchicha Alemana de excelente calidad."
+    },
+    {
+      "id": "hot-dog-polaco",
+      "nombre": "Hot Dog Polaco",
+      "disponible": true,
+      "precio": 26900,
+      "opciones": [
+        {
+          "nombre": "Tipo I"
+        },
+        {
+          "nombre": "Tipo II"
+        }
+      ],
+      "descripcion": "Salchicha Polaca (Sabor ahumado intenso)."
+    },
+    {
+      "id": "hot-dog-kosaco",
+      "nombre": "Hot Dog Kosaco",
+      "disponible": true,
+      "precio": 26900,
+      "opciones": [
+        {
+          "nombre": "Tipo I"
+        },
+        {
+          "nombre": "Tipo II"
+        }
+      ],
+      "descripcion": "Salchicha Kosaco (PICANTE 🌶️).",
+      "etiqueta": "PICANTE 🌶️"
+    }
+  ],
+  "pepitos": [
+    {
+      "id": "pepito-20-centimetros",
+      "nombre": "Pepito 20 Centímetros",
+      "disponible": true,
+      "precio": 43900,
+      "opciones": [
+        {
+          "nombre": "Solomo"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Mixto"
+        }
+      ],
+      "descripcion": "",
+      "foto": "img/productos/pepito_20.webp"
+    },
+    {
+      "id": "pepito-40-centimetros",
+      "nombre": "Pepito 40 Centímetros",
+      "disponible": true,
+      "precio": 81900,
+      "opciones": [
+        {
+          "nombre": "Solomo"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Mixto"
+        }
+      ],
+      "descripcion": "¡Gigante para compartir!",
+      "foto": "img/productos/pepito_40.webp"
+    }
+  ],
+  "picadas": [
+    {
+      "id": "picada-de-cerdo-y-chorizo",
+      "nombre": "Picada de Cerdo y Chorizo",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Para 2",
+          "precio": 48500
+        },
+        {
+          "nombre": "Familiar",
+          "precio": 89900
+        },
+        {
+          "nombre": "Jumbo",
+          "precio": 172900
+        }
+      ],
+      "descripcion": "2 proteínas: Cerdo y Chorizo.",
+      "iconos": "utensils bacon bacon"
+    },
+    {
+      "id": "picada-mixta",
+      "nombre": "Picada Mixta",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Para 2",
+          "precio": 48500
+        },
+        {
+          "nombre": "Familiar",
+          "precio": 89900
+        },
+        {
+          "nombre": "Jumbo",
+          "precio": 172900
+        }
+      ],
+      "descripcion": "4 proteínas: Solomo, Cerdo, Pollo y Chorizo.",
+      "foto": "img/productos/picada.webp"
+    }
+  ],
+  "chuzos": [
+    {
+      "id": "plancha-de-chorizo",
+      "nombre": "Plancha de Chorizo",
+      "disponible": true,
+      "precio": 32000,
+      "opciones": [
+        {
+          "nombre": "Fileteado"
+        },
+        {
+          "nombre": "Entero"
+        }
+      ],
+      "descripcion": "",
+      "foto": "img/productos/plancha_chorizo.webp"
+    },
+    {
+      "id": "plancha-de-res",
+      "nombre": "Plancha de Res",
+      "disponible": true,
+      "precio": 34900,
+      "opciones": [
+        {
+          "nombre": "Solomo Redondo"
+        },
+        {
+          "nombre": "Chata (Tipo Churrasco)"
+        }
+      ],
+      "descripcion": "",
+      "foto": "img/productos/plancha_res.webp"
+    },
+    {
+      "id": "chuzo-de-res",
+      "nombre": "Chuzo de Res",
+      "disponible": true,
+      "precio": 34900,
+      "descripcion": "",
+      "iconos": "fire utensils lemon"
+    },
+    {
+      "id": "plancha-de-cerdo",
+      "nombre": "Plancha de Cerdo",
+      "disponible": true,
+      "precio": 33000,
+      "descripcion": "",
+      "foto": "img/productos/plancha_cerdo.webp"
+    },
+    {
+      "id": "chuzo-de-cerdo",
+      "nombre": "Chuzo de Cerdo",
+      "disponible": true,
+      "precio": 33000,
+      "descripcion": "",
+      "foto": "img/productos/chuzo_cerdo.webp"
+    },
+    {
+      "id": "plancha-de-pollo",
+      "nombre": "Plancha de Pollo",
+      "disponible": true,
+      "precio": 33000,
+      "descripcion": "",
+      "foto": "img/productos/plancha_pollo.webp"
+    },
+    {
+      "id": "chuzo-de-pollo",
+      "nombre": "Chuzo de Pollo",
+      "disponible": true,
+      "precio": 33000,
+      "descripcion": "",
+      "foto": "img/productos/chuzo_pollo.webp"
+    }
+  ],
+  "salchipapas": [
+    {
+      "id": "salchipapa-clasico",
+      "nombre": "Salchipapa Clásico",
+      "disponible": true,
+      "precio": 24900,
+      "descripcion": "Papas, salchicha ahumada, queso, huevo codorniz.",
+      "foto": "img/productos/salchi_sencilla.webp"
+    },
+    {
+      "id": "salchipapa-mini",
+      "nombre": "Salchipapa Mini",
+      "disponible": true,
+      "precio": 15900,
+      "descripcion": "250gr de Papas a la Francesa, 1 Salchicha, 1 huevo de codorniz y Queso Mozzarella Rallado. No lleva vegetales.",
+      "foto": "img/productos/salchi_mini.webp"
+    },
+    {
+      "id": "salchipapa-especial",
+      "nombre": "Salchipapa Especial (con cebolla caramelizada)",
+      "disponible": true,
+      "precio": 34900,
+      "opciones": [
+        {
+          "nombre": "Carne"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Chorizo"
+        },
+        {
+          "nombre": "Tocineta"
+        }
+      ],
+      "descripcion": "Elige tu proteína principal: Carne, Pollo, Chorizo o Tocineta.",
+      "foto": "img/productos/salchi_especial.webp"
+    },
+    {
+      "id": "salchipapa-mini-especial",
+      "nombre": "Salchipapa Mini Especial",
+      "disponible": true,
+      "precio": 24900,
+      "opciones": [
+        {
+          "nombre": "Carne"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Chorizo"
+        },
+        {
+          "nombre": "Tocineta"
+        }
+      ],
+      "descripcion": "La Salchipapa Especial (con cebolla caramelizada) en tamaño mini.",
+      "foto": "img/productos/salchi_especial.webp"
+    }
+  ],
+  "especiales": [
+    {
+      "id": "sandwich-club-house",
+      "nombre": "Sándwich Club House",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Sencillo",
+          "precio": 34900
+        },
+        {
+          "nombre": "Con papas",
+          "precio": 42500
+        }
+      ],
+      "descripcion": "Sándwich de dos pisos con Carne desmechada, Pollo desmechado, Lechuga, Tomate, Cebolla caramelizada, Jamón, Queso mozzarella y Tocineta.",
+      "foto": "img/productos/clubhouse.webp"
+    }
+  ],
+  "chilon-papa-ranch": [
+    {
+      "id": "chilon",
+      "nombre": "Chilón",
+      "disponible": true,
+      "precio": 36000,
+      "opciones": [
+        {
+          "nombre": "Con Doritos"
+        },
+        {
+          "nombre": "Con Papas a la francesa"
+        }
+      ],
+      "descripcion": "Carne desmechada, pico de gallo, guacamole, crema agria, jalapeño sobre papas.",
+      "foto": "img/productos/chilon.webp"
+    },
+    {
+      "id": "papa-ranch",
+      "nombre": "Papa Ranch",
+      "disponible": true,
+      "precio": 36000,
+      "opciones": [
+        {
+          "nombre": "Con Doritos"
+        },
+        {
+          "nombre": "Con Papas a la francesa"
+        }
+      ],
+      "descripcion": "Carne de solomo cortada y salteada con cebolla y pimentón, salchicha ranchera, queso costeño, aguacate, sobre una cama de papas a la Francesa.",
+      "foto": "img/productos/papas_ranch.webp"
+    }
+  ],
+  "maicito": [
+    {
+      "id": "maicito",
+      "nombre": "Maicito",
+      "disponible": true,
+      "precio": 36000,
+      "descripcion": "Filete de Pollo Cortado, con Maíz, Tocineta, Crema de Leche, Crema de Maíz, Queso Mozzarella Rallado Sobre una cama de Papas a la Francesa.",
+      "foto": "img/productos/maicitos.webp"
+    },
+    {
+      "id": "maicito-mini",
+      "nombre": "Maicito Mini",
+      "disponible": true,
+      "precio": 24900,
+      "descripcion": "El Maicito en tamaño mini.",
+      "foto": "img/productos/maicitos.webp"
+    }
+  ],
+  "burrito": [
+    {
+      "id": "burrito",
+      "nombre": "Burrito",
+      "disponible": true,
+      "precio": 36000,
+      "opciones": [
+        {
+          "nombre": "Carne"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Mixto"
+        }
+      ],
+      "descripcion": "Jamón, queso, tocineta, vegetales y papas. Pídelo de carne, pollo o mixto por {precio}.",
+      "foto": "img/productos/burritos.webp"
+    },
+    {
+      "id": "burrito-mini",
+      "nombre": "Burrito Mini",
+      "disponible": true,
+      "precio": 24900,
+      "opciones": [
+        {
+          "nombre": "Carne"
+        },
+        {
+          "nombre": "Pollo"
+        },
+        {
+          "nombre": "Mixto"
+        }
+      ],
+      "descripcion": "El Burrito en tamaño mini.",
+      "foto": "img/productos/burritos.webp"
+    }
+  ],
+  "infantil": [
+    {
+      "id": "mini-burger",
+      "nombre": "Mini Burger",
+      "disponible": true,
+      "descripcion": "Carne de 60gr, lechuga, tomate, queso mozzarella y salsa a tu elección.",
+      "textoSinPrecio": "Consultar",
+      "iconos": "burger star leaf"
+    },
+    {
+      "id": "mini-hot-dog",
+      "nombre": "Mini Hot Dog",
+      "disponible": true,
+      "descripcion": "Salchicha alemana, jamón, queso, tocineta, ripio y salsa a tu elección.",
+      "textoSinPrecio": "Consultar",
+      "iconos": "hotdog star cheese"
+    },
+    {
+      "id": "mini-salchipapa",
+      "nombre": "Mini Salchipapa",
+      "disponible": true,
+      "precio": 15900,
+      "descripcion": "250gr de Papas a la Francesa, 1 Salchicha de muy buena calidad, 1 huevo de codorniz y Queso Mozzarella Rallado.",
+      "foto": "img/productos/salchi_mini.webp"
+    }
+  ],
+  "pizzas": [
+    {
+      "id": "pizza-clasica",
+      "nombre": "Pizza Clásica",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 34500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 53000
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 75000
+        }
+      ],
+      "descripcion": "Queso Mozzarella y Jamón."
+    },
+    {
+      "id": "pizza-jamaicana",
+      "nombre": "Pizza Jamaicana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 34500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 53000
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 75000
+        }
+      ],
+      "descripcion": "Queso Mozzarella y Bocadillo."
+    },
+    {
+      "id": "pizza-hawaiana",
+      "nombre": "Pizza Hawaiana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 39900
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 64500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 86500
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Jamón, Pollo, Piña y Almíbar."
+    },
+    {
+      "id": "pizza-granjera",
+      "nombre": "Pizza Granjera",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 42500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 69500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 91500
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Jamón, Pollo, Champiñones, Pimentón y Maíz."
+    },
+    {
+      "id": "pizza-vegetariana",
+      "nombre": "Pizza Vegetariana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 42500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 69500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 91500
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Cebolla, Pimentón, Tomate Frito, Maíz, Champiñones."
+    },
+    {
+      "id": "pizza-ranchera",
+      "nombre": "Pizza Ranchera",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 43500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 71500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 94000
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Carne y Pollo Asado, Tocineta, Pimentón, Salsa Picante."
+    },
+    {
+      "id": "pizza-mexicana",
+      "nombre": "Pizza Mexicana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 42500
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 69500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 91500
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Jamón, Carne Molida, Jalapeño y Cebolla."
+    },
+    {
+      "id": "pizza-colombiana",
+      "nombre": "Pizza Colombiana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 44000
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 73500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 95500
+        }
+      ],
+      "descripcion": "Queso Mozzarella, Jamón, Carne Molida, Champiñones, Maíz, Tocineta, Pimentón y Cebolla."
+    },
+    {
+      "id": "pizza-delicious-food",
+      "nombre": "Pizza Delicious Food",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Pequeña (4 porciones)",
+          "precio": 46000
+        },
+        {
+          "nombre": "Grande (8 porciones)",
+          "precio": 75500
+        },
+        {
+          "nombre": "Familiar (12 porciones)",
+          "precio": 97500
+        }
+      ],
+      "descripcion": "Full equipada: Queso Mozzarella, Jamón, Pollo, Tocineta, Champiñones, Maíz, Chorizo, Pimentón y Cebolla."
+    }
+  ],
+  "jugos-precios": [
+    {
+      "nombre": "En Agua",
+      "precio": 7000
+    },
+    {
+      "nombre": "En Leche",
+      "precio": 9000
+    }
+  ],
+  "bebidas-jugos": [
+    {
+      "id": "jugo-de-fresa",
+      "nombre": "Jugo de Fresa",
+      "disponible": true
+    },
+    {
+      "id": "jugo-de-mora",
+      "nombre": "Jugo de Mora",
+      "disponible": true
+    },
+    {
+      "id": "jugo-de-mango",
+      "nombre": "Jugo de Mango",
+      "disponible": true
+    },
+    {
+      "id": "jugo-de-guanabana",
+      "nombre": "Jugo de Guanábana",
+      "disponible": true
+    },
+    {
+      "id": "jugo-de-maracuya",
+      "nombre": "Jugo de Maracuyá",
+      "disponible": true
+    },
+    {
+      "id": "jugo-de-mandarina",
+      "nombre": "Jugo de Mandarina",
+      "disponible": true
+    }
+  ],
+  "bebidas-limonadas": [
+    {
+      "id": "limonada-natural",
+      "nombre": "Limonada Natural",
+      "disponible": true,
+      "precio": 7000
+    },
+    {
+      "id": "limonada-cerezada",
+      "nombre": "Limonada Cerezada",
+      "disponible": true,
+      "precio": 10000
+    },
+    {
+      "id": "limonada-de-fresa",
+      "nombre": "Limonada de Fresa",
+      "disponible": true,
+      "precio": 10000
+    },
+    {
+      "id": "limonada-de-maracuya",
+      "nombre": "Limonada de Maracuyá",
+      "disponible": true,
+      "precio": 10000
+    },
+    {
+      "id": "limonada-de-coco",
+      "nombre": "Limonada de Coco",
+      "disponible": true,
+      "precio": 10000
+    }
+  ],
+  "bebidas-milo": [
+    {
+      "id": "milo-frio",
+      "nombre": "Milo frío",
+      "disponible": true,
+      "precio": 9000
+    }
+  ],
+  "bebidas-gaseosas": [
+    {
+      "id": "gaseosa-coca-cola",
+      "nombre": "Gaseosa Coca Cola",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "400 ml",
+          "precio": 5000
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 10000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-quatro",
+      "nombre": "Gaseosa Quatro",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "400 ml",
+          "precio": 4500
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-sprite",
+      "nombre": "Gaseosa Sprite",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "400 ml",
+          "precio": 4500
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-colombiana",
+      "nombre": "Gaseosa Colombiana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Mini 250 ml",
+          "precio": 3000
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-manzana",
+      "nombre": "Gaseosa Manzana",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Mini 250 ml",
+          "precio": 3000
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-uva",
+      "nombre": "Gaseosa Uva",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Mini 250 ml",
+          "precio": 3000
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    },
+    {
+      "id": "gaseosa-naranja",
+      "nombre": "Gaseosa Naranja",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Mini 250 ml",
+          "precio": 3000
+        },
+        {
+          "nombre": "1.5 lt",
+          "precio": 9000
+        }
+      ]
+    }
+  ],
+  "bebidas-cervezas": [
+    {
+      "id": "aguila-light",
+      "nombre": "Águila Light",
+      "disponible": true,
+      "precio": 5000,
+      "presentacion": "330 ml"
+    },
+    {
+      "id": "aguila-negra",
+      "nombre": "Águila Negra",
+      "disponible": true,
+      "precio": 5000,
+      "presentacion": "330 ml"
+    },
+    {
+      "id": "club-colombia",
+      "nombre": "Club Colombia",
+      "disponible": true,
+      "precio": 6000,
+      "presentacion": "330 ml"
+    },
+    {
+      "id": "cola-y-pola",
+      "nombre": "Cola&Pola",
+      "disponible": true,
+      "precio": 5000,
+      "presentacion": "330 ml"
+    },
+    {
+      "id": "pilsen",
+      "nombre": "Pilsen",
+      "disponible": true,
+      "precio": 5000,
+      "presentacion": "330 ml"
+    },
+    {
+      "id": "coronita",
+      "nombre": "Coronita",
+      "disponible": true,
+      "precio": 6000,
+      "presentacion": "210 ml"
+    },
+    {
+      "id": "smirnoff",
+      "nombre": "Smirnoff",
+      "disponible": true,
+      "precio": 14000,
+      "presentacion": "275 ml"
+    }
+  ],
+  "bebidas-otras": [
+    {
+      "id": "jugos-hit",
+      "nombre": "Jugos Hit",
+      "disponible": true,
+      "opciones": [
+        {
+          "nombre": "Cajita 200 ml",
+          "precio": 3000
+        },
+        {
+          "nombre": "Personal 400 ml",
+          "precio": 4500
+        },
+        {
+          "nombre": "Caja litro",
+          "precio": 7500
+        }
+      ],
+      "icono": "wine-glass-alt"
+    },
+    {
+      "id": "jugo-del-valle-naranja",
+      "nombre": "Jugo Del Valle (Naranja)",
+      "disponible": true,
+      "precio": 7500,
+      "presentacion": "1.5 lt",
+      "icono": "lemon"
+    },
+    {
+      "id": "gatorade",
+      "nombre": "Gatorade",
+      "disponible": true,
+      "precio": 6000,
+      "presentacion": "500 ml",
+      "icono": "bolt"
+    },
+    {
+      "id": "mr-tea",
+      "nombre": "Mr. Tea",
+      "disponible": true,
+      "precio": 5000,
+      "presentacion": "500 ml",
+      "icono": "leaf"
+    },
+    {
+      "id": "agua-sin-gas",
+      "nombre": "Agua sin gas",
+      "disponible": true,
+      "precio": 3000,
+      "presentacion": "Pool 600 ml",
+      "icono": "tint"
+    },
+    {
+      "id": "agua-brisa-saborizada",
+      "nombre": "Agua Brisa Saborizada",
+      "disponible": true,
+      "precio": 4500,
+      "presentacion": "600 ml",
+      "icono": "tint"
+    },
+    {
+      "id": "bretana",
+      "nombre": "Bretaña",
+      "disponible": true,
+      "precio": 4500,
+      "presentacion": "300 ml",
+      "icono": "cocktail"
+    },
+    {
+      "id": "malta",
+      "nombre": "Malta",
+      "disponible": true,
+      "precio": 4500,
+      "presentacion": "330 ml",
+      "icono": "wine-bottle"
+    }
+  ],
+  "postres": [
+    {
+      "id": "postre-del-dia",
+      "nombre": "🎂 Pregunta por el Postre del Día",
+      "disponible": true,
+      "descripcion": "Cada día preparamos algo delicioso y diferente. **¿Torta de chocolate? ¿Tres leches?** ¡Pregúntanos qué horneamos hoy!",
+      "foto": "img/productos/postre2.webp",
+      "etiqueta": "¡Hoy Tenemos! 👇",
+      "textoSinPrecio": "Ver Opción de Hoy",
+      "consulta": "Hola, ¿qué postre tienen hoy?"
+    }
+  ]
+}

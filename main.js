@@ -1,5 +1,5 @@
 // Comportamiento de la carta: imágenes, navegación, buscador y ventana de producto.
-// Se carga después de config.js y carrito.js, con el HTML ya listo.
+// Se carga de último: al final dibuja la carta (carta.js) y luego pone en marcha todo lo demás.
 
 const FALLBACK_IMG = 'img/logo.jpg';
 const SELECTOR_ITEMS = '.product-card, .pizza-card, .mini-card, .reference-card, .drink-item, .flavor-tag';
@@ -19,23 +19,29 @@ document.querySelectorAll('[data-ubicacion]').forEach((enlace) => {
 document.body.addEventListener('touchstart', () => {}, { passive: true });
 
 // --- 2. PRODUCTOS SIN FOTO: una ilustración distinta para cada uno ---
-// Los íconos salen de data-iconos (index.html) o, si no tiene, de su sección. Cuando la foto
-// exista en la carpeta img, tapará la ilustración sin tener que cambiar nada.
+// Los íconos salen de "iconos" (data/productos.json) o, si no tiene, de su sección.
+// Cuando el producto tenga foto, la foto tapa la ilustración.
 const ICONOS_POR_SECCION = {
     perros: 'hotdog pepper-hot fire',
     pizzas: 'pizza-slice cheese leaf',
 };
+const ICONOS_POR_DEFECTO = 'utensils fire leaf';
 const TONOS_ILUSTRACION = 4; // Combinaciones de color definidas en style.css
 
 const ilustracionDe = new Map(); // tarjeta HTML -> ilustración
-document.querySelectorAll('.product-card[data-iconos], .pizza-card, .mini-card').forEach((item, indice) => {
-    const iconos = item.dataset.iconos || ICONOS_POR_SECCION[item.closest('.category-block').id];
-    const ilustracion = crear('div', { className: `illustration illustration--${(indice % TONOS_ILUSTRACION) + 1}` },
-        ...iconos.split(' ').map((icono) => crear('i', { className: `fas fa-${icono}` })));
-    ilustracion.setAttribute('aria-hidden', 'true');
-    ilustracionDe.set(item, ilustracion);
-    item.querySelector('.photo-frame')?.prepend(ilustracion);
-});
+const initIlustraciones = () => {
+    const items = [...document.querySelectorAll('.product-card, .pizza-card, .mini-card, .reference-card')]
+        .filter((item) => fichaDe.get(item).iconos || !item.querySelector('img'));
+    items.forEach((item, indice) => {
+        const { iconos, seccion } = fichaDe.get(item);
+        const ilustracion = crear('div', { className: `illustration illustration--${(indice % TONOS_ILUSTRACION) + 1}` },
+            ...(iconos || ICONOS_POR_SECCION[seccion] || ICONOS_POR_DEFECTO).split(' ')
+                .map((icono) => crear('i', { className: `fas fa-${icono}` })));
+        ilustracion.setAttribute('aria-hidden', 'true');
+        ilustracionDe.set(item, ilustracion);
+        item.querySelector('.photo-frame')?.prepend(ilustracion);
+    });
+};
 
 const ocultarFoto = (img) => {
     if (img.closest('.photo-frame')?.querySelector('.illustration')) {
@@ -113,7 +119,7 @@ const initBuscador = () => {
     const items = [...menu.querySelectorAll(SELECTOR_ITEMS)].map((item) => ({
         item,
         texto: normalizar([
-            item.dataset.title,
+            fichaDe.get(item).titulo,
             item.textContent,
             item.closest('.category-block').querySelector('.cat-title').textContent,
             item.closest('.drink-group')?.querySelector('.drink-group-title').textContent,
@@ -153,7 +159,66 @@ const initBuscador = () => {
     });
 };
 
-// --- 5. VENTANA DE PRODUCTO ---
+// --- 5. PRODUCTOS AGOTADOS ---
+// Con "disponible" apagado, el producto se ve en la carta pero no se puede abrir ni pedir
+
+// Precio y botón comparten la última fila en las tarjetas con foto
+const ponerBoton = (item, boton) => {
+    const detalles = item.querySelector('.details');
+    if (!detalles) {
+        item.append(boton);
+        return;
+    }
+    const fila = crear('div', { className: 'card-actions' });
+    if (detalles.lastElementChild.matches('.price')) fila.append(detalles.lastElementChild);
+    fila.append(boton);
+    detalles.append(fila);
+};
+
+const marcarAgotado = (item) => {
+    item.classList.add('agotado');
+    if (item.matches('button')) {
+        item.disabled = true; // style.css cambia el "+" por "Agotado"
+        return;
+    }
+    item.querySelector('.card-btn').disabled = true;
+    const agotado = crear('button', { type: 'button', className: 'add-btn', disabled: true }, 'Agotado');
+    const boton = item.querySelector('.add-btn');
+    if (boton) boton.replaceWith(agotado);
+    else ponerBoton(item, agotado);
+};
+
+// Alguien puede dejar la carta abierta por horas: se vuelve a mirar qué se agotó al regresar a la página,
+// al abrir el pedido y justo antes de enviarlo
+const revisarDisponibles = async () => {
+    let disponibles;
+    try {
+        disponibles = new Set(prepararFichas(await leerCarta()).filter(({ ficha }) => ficha.disponible).map(({ ficha }) => ficha.id));
+    } catch { /* Sin conexión: se sigue con lo que ya se sabía */ }
+    if (!disponibles?.size) return;
+
+    fichaDe.forEach((ficha, item) => {
+        if (!ficha.disponible || disponibles.has(ficha.id)) return;
+        ficha.disponible = false;
+        if (productoDe.has(item)) productoDe.get(item).disponible = false;
+        marcarAgotado(item);
+    });
+    quitarNoDisponibles();
+};
+
+const initAgotados = () => {
+    botonCarrito.addEventListener('click', revisarDisponibles);
+    formDatos.addEventListener('submit', revisarDisponibles);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') revisarDisponibles();
+    });
+};
+
+const avisarAgregado = (agregado, nombre) => {
+    mostrarAviso(agregado ? `✓ ${nombre} agregado a tu pedido` : `${nombre} ya no está disponible`);
+};
+
+// --- 6. VENTANA DE PRODUCTO ---
 const initModal = () => {
     const modal = document.getElementById('product-modal');
     const dialog = modal.querySelector('.modal-content');
@@ -184,7 +249,7 @@ const initModal = () => {
 
     const marcados = (name) => [...modalForm.querySelectorAll(`[name="${name}"]:checked`)].map((x) => x.value);
 
-    const lineaActual = () => nuevaLinea(producto.nombre, {
+    const lineaActual = () => nuevaLinea(producto.id, {
         opcion: marcados('opcion')[0] || '',
         elecciones: marcados('eleccion'),
         salsas: marcados('salsa'),
@@ -250,10 +315,10 @@ const initModal = () => {
     };
 
     const abrirModal = (item, origen) => {
+        if (!fichaDe.get(item).disponible) return;
         producto = productoDe.get(item) || null;
         cantidad = 1;
-        const { consulta } = item.dataset;
-        const { nombre, descripcion } = producto || leerProducto(item);
+        const { titulo, detalle, consulta } = fichaDe.get(item);
 
         // Foto del plato (o su ilustración si no tiene) e ícono gigante para las bebidas
         const usaIcono = item.matches('.drink-item, .flavor-tag');
@@ -270,14 +335,14 @@ const initModal = () => {
         } else if (foto) {
             modalImg.classList.remove('img-fallback');
             modalImg.src = foto.src;
-            modalImg.alt = nombre;
+            modalImg.alt = titulo;
         } else {
             modalIlustracion.replaceChildren(ilustracion.cloneNode(true));
         }
 
-        modalTitle.textContent = nombre;
-        modalDesc.textContent = descripcion;
-        modalDesc.hidden = !descripcion;
+        modalTitle.textContent = titulo;
+        modalDesc.textContent = detalle;
+        modalDesc.hidden = !detalle;
 
         pieAgregar.hidden = !producto;
         pieConsulta.hidden = !consulta;
@@ -329,40 +394,33 @@ const initModal = () => {
     });
     modalForm.addEventListener('submit', (e) => {
         e.preventDefault(); // Solo llega aquí si se eligieron las opciones obligatorias
-        agregarAlCarrito(lineaActual());
+        const agregado = agregarAlCarrito(lineaActual());
         cerrarModal();
-        mostrarAviso(`✓ ${producto.nombre} agregado a tu pedido`);
+        avisarAgregado(agregado, producto.nombre);
     });
 
     document.querySelectorAll(SELECTOR_ITEMS).forEach((item) => {
+        if (!fichaDe.get(item).disponible) {
+            marcarAgotado(item);
+            return;
+        }
         item.addEventListener('click', () => abrirModal(item));
 
         const itemProducto = productoDe.get(item);
         if (!itemProducto || item.matches('button')) return; // Las bebidas ya son un botón
 
         // Botón "Agregar": si no hay nada que elegir, va directo al carrito
-        const { nombre, opciones, elige, salsas, adiciones } = itemProducto;
+        const { id, nombre, opciones, elige, salsas, adiciones } = itemProducto;
         const hayQueElegir = opciones.length || elige || salsas.length || adiciones.length;
         const boton = crearBoton('add-btn', 'Agregar', (e) => {
             e.stopPropagation();
             if (hayQueElegir) {
                 abrirModal(item, boton);
             } else {
-                agregarAlCarrito(nuevaLinea(nombre));
-                mostrarAviso(`✓ ${nombre} agregado a tu pedido`);
+                avisarAgregado(agregarAlCarrito(nuevaLinea(id)), nombre);
             }
         }, `Agregar ${nombre}`);
-
-        // En las tarjetas con foto, precio y botón comparten la última fila
-        const detalles = item.querySelector('.details');
-        if (!detalles) {
-            item.append(boton);
-            return;
-        }
-        const fila = crear('div', { className: 'card-actions' });
-        if (detalles.lastElementChild.matches('.price')) fila.append(detalles.lastElementChild);
-        fila.append(boton);
-        detalles.append(fila);
+        ponerBoton(item, boton);
     });
 
     modal.querySelector('.close-modal').addEventListener('click', cerrarModal);
@@ -376,6 +434,46 @@ const initModal = () => {
     });
 };
 
-initScrollSpy();
-initBuscador(); // Antes que la ventana: así el texto "Agregar" no entra en la búsqueda
-initModal();
+// --- 7. POSICIÓN EN LA PÁGINA ---
+// Los productos llegan después que el resto: al recargar, o al abrir un enlace a una sección (#pizzas),
+// hay que volver al lugar correcto cuando la carta ya está dibujada.
+const CLAVE_POSICION = 'delicious-posicion';
+
+window.addEventListener('pagehide', () => {
+    try {
+        sessionStorage.setItem(CLAVE_POSICION, window.scrollY);
+    } catch { /* Sin almacenamiento: solo se pierde la posición */ }
+});
+
+const volverALaPosicion = () => {
+    const esVisitaNueva = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    if (esVisitaNueva) {
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+        return;
+    }
+    try {
+        const posicion = sessionStorage.getItem(CLAVE_POSICION);
+        if (posicion !== null) window.scrollTo({ top: Number(posicion), behavior: 'instant' });
+    } catch { /* Sin almacenamiento: se queda donde lo dejó el navegador */ }
+};
+
+// --- 8. ARRANQUE: primero los productos y después lo que depende de ellos ---
+const iniciar = async () => {
+    try {
+        pintarCarta(await leerCarta());
+    } catch (error) {
+        console.error(error);
+        const mensaje = document.getElementById('sin-resultados');
+        mensaje.textContent = 'No pudimos cargar los productos. Recarga la página o escríbenos por WhatsApp.';
+        mensaje.hidden = false;
+        return;
+    }
+    initIlustraciones();
+    iniciarCarrito();
+    initScrollSpy();
+    initBuscador(); // Antes que la ventana: así el texto "Agregar" no entra en la búsqueda
+    initModal();
+    initAgotados();
+    volverALaPosicion();
+};
+iniciar();

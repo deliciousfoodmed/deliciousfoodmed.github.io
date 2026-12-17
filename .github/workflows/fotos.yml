@@ -1,0 +1,76 @@
+# Cuando llega una foto nueva a img/productos: la recorta, la comprime, la guarda y pide publicar la página.
+name: Fotos de productos
+
+on:
+  push:
+    branches: [main, panel]
+    paths: ['img/productos/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write # Guardar la foto comprimida
+  pages: write    # Pedir la publicación
+
+# Si llegan varias fotos seguidas, se procesan una tanda a la vez
+concurrency:
+  group: fotos-${{ github.ref }}
+
+jobs:
+  comprimir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RAMA: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }} # Lo último de la rama, no el momento en que se subió la foto
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - run: pip install pillow==13.0.0
+
+      - name: Recortar y comprimir
+        run: python .github/scripts/fotos.py img/productos
+
+      - name: Guardar las fotos comprimidas
+        run: |
+          git add img/productos
+          if git diff --cached --quiet; then
+            echo "Las fotos ya estaban listas"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Recortar y comprimir fotos"
+          # Si justo en ese momento se guardó algo desde el panel, se suma y se intenta de nuevo
+          for intento in 1 2 3 4 5; do
+            git push origin "HEAD:$RAMA" && exit 0
+            git pull --rebase origin "$RAMA"
+          done
+          exit 1
+
+      # GitHub no publica solo lo que guarda una automatización: hay que pedírselo.
+      # Después se comprueba que la versión publicada ya incluya las fotos comprimidas.
+      - name: Publicar y comprobar
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nuestra=$(git rev-parse HEAD)
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for intento in $(seq 40); do
+            sleep 15
+            read -r estado publicada < <(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '"\(.status) \(.commit)"') || continue
+            echo "Publicación: $estado ($publicada)"
+            git fetch --quiet origin main
+            if [ "$estado" = "built" ] && git merge-base --is-ancestor "$nuestra" "$publicada"; then
+              echo "La página publicada ya tiene las fotos comprimidas"
+              exit 0
+            fi
+          done
+          echo "::error::Las fotos se comprimieron, pero no se confirmó la publicación"
+          exit 1

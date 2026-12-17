@@ -38,6 +38,7 @@
 
     <script src="config.js" defer></script>
     <script src="carrito.js" defer></script>
+    <script src="carta.js" defer></script>
     <script src="main.js" defer></script>
 </head>
 <!-- TEMA NAVIDEÑO: para quitarlo, borra class="navidad" y deja solo <body> -->
@@ -81,41 +82,14 @@
             <input type="search" id="buscador" placeholder="Buscar en la carta..." aria-label="Buscar en la carta" autocomplete="off">
         </div>
         <p id="sin-resultados" class="section-note" role="status" hidden></p>
+        <noscript><p class="section-note">Activa JavaScript en tu navegador para ver los productos de la carta.</p></noscript>
+
+        <!-- Los productos están en data/productos.json. Cada <template> marca dónde los dibuja carta.js -->
 
         <section id="entradas" class="category-block">
             <h2 class="cat-title">Entradas</h2>
 
-            <article class="product-card" data-iconos="cheese pepper-hot leaf">
-                <div class="photo-frame"><img src="img/nachos_duo.jpeg" alt="Nachos Dúo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Nachos Dúo</button></h3>
-                    <p class="desc">Con salsa de queso y guacamole.</p>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="bread-slice cheese cheese">
-                <div class="photo-frame"><img src="img/bastones_queso.jpeg" alt="Bastones de Queso" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Bastones de Queso</button></h3>
-                    <p class="desc">Acompañados de mermelada de mora.</p>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="pepper-hot cookie-bite cheese">
-                <div class="photo-frame"><img src="img/dip_pimenton.jpeg" alt="Dip de Pimentón" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Dip de Pimentón</button></h3>
-                    <p class="desc">Dip de queso crema con mermelada de pimentón sobre una base de galleta salada.</p>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="bacon lemon lemon">
-                <div class="photo-frame"><img src="img/chori_bocados.jpeg" alt="Chori-bocados" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chori-bocados</button></h3>
-                    <p class="desc">Rodajas de chorizo de cerdo acompañado de arepitas y limón.</p>
-                </div>
-            </article>
+            <template data-categoria="entradas" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -125,109 +99,7 @@
             <p class="cat-desc">Vegetales (Cebolla, Tomate, Lechuga), Ripio, Huevo, Tocineta, Jamón, Queso y Salsas.</p>
             <p class="cat-promo">🍟 ¡Hazla más deliciosa! Agrega papas a la francesa por solo <strong>$7.500</strong></p>
 
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_carne.webp" alt="Burger de Carne" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Carne</button></h3>
-                    <p class="desc">Croqueta de carne 120gr (molida 100% de res).</p>
-                    <span class="price">$24.900</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_hawaiana.webp" alt="Burger Hawaiana" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Hawaiana</button></h3>
-                    <p class="desc">Carne de croqueta y piña en almíbar.</p>
-                    <span class="price">$26.900</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_doble_delicious.webp" alt="Burger Doble Delicious" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Doble Delicious</button></h3>
-                    <p class="desc">2 hamburguesas de carne; una sobre otra.</p>
-                    <span class="price">$44.500</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_delicious.webp" alt="Burger Delicious Food" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Delicious Food</button></h3>
-                    <p class="desc">
-                        <strong class="highlight-note">★ 4 PROTEÍNAS EN 1 ★</strong><br>
-                        La Bestia: Contiene Croqueta de Carne, Filete de Pollo, Carne Mechada y Chuleta Ahumada.
-                    </p>
-                    <span class="price">$54.900</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="burger fire carrot">
-                <div class="photo-frame"><img src="img/burger_ranchera.jpeg" alt="Burger Ranchera" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Ranchera</button></h3>
-                    <p class="desc">Filete de Solomo cortado y salteado con Cebolla Caramelizada</p>
-                    <span class="price">$29.500</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_mechada.webp" alt="Burger de Mechada" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Mechada</button></h3>
-                    <p class="desc">Deliciosa carne mechada.</p>
-                    <span class="price">$29.500</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="drumstick-bite burger leaf">
-                <div class="photo-frame"><img src="img/burger_pollo.jpeg" alt="Burger de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Pollo</button></h3>
-                    <p class="desc">Filete de pollo a la plancha.</p>
-                    <span class="price">$29.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_chuleta.webp" alt="Burger de Chuleta" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger de Chuleta</button></h3>
-                    <p class="desc">Chuleta ahumada.</p>
-                    <span class="price">$30.500</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="burger bacon drumstick-bite"
-                data-elige="2"
-                data-elige-de="Croqueta de Carne|Filete de Pollo|Chuleta|Carne Desmechada|Solomo">
-                <div class="photo-frame"><img src="img/burger_mixta.jpeg" alt="Burger Mixta" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Mixta</button></h3>
-                    <p class="desc">Elige 2 Proteínas entre (Croqueta de Carne, Filete de pollo, Chuleta, Carne Desmechada o Solomo).</p>
-                    <span class="price">$42.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/burger_mexicana.webp" alt="Burger Mexicana" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Mexicana</button></h3>
-                    <p class="desc">Carne de Croqueta, Picante, Jalapeño y aguacate.</p>
-                    <span class="price">$27.500</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="burger star cheese">
-                <div class="photo-frame"><img src="img/burger_junior.jpeg" alt="Burger Junior" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burger Junior</button></h3>
-                    <p class="desc">Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa</p>
-                    <span class="price">$18.900</span>
-                </div>
-            </article>
+            <template data-categoria="hamburguesas" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -237,56 +109,14 @@
             <p class="cat-desc">3 Tipos de Salchichas | 2 Tipos de preparación.</p>
 
             <div class="reference-grid">
-                <article class="reference-card"
-                     data-title="Referencia: Perro Tipo I"
-                     data-desc="Ingredientes: Tocineta, maíz, cebolla, zanahoria, ripio y salsas.">
-                    <img src="img/perro_tipo_1.webp" alt="Perro caliente Tipo I" width="600" height="600" loading="lazy" decoding="async">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Tipo I</button></h3>
-                    <p>Tocineta, maíz, cebolla, zanahoria, ripio y salsas.</p>
-                </article>
-
-                <article class="reference-card"
-                     data-title="Referencia: Perro Tipo II"
-                     data-desc="Ingredientes: Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.">
-                    <img src="img/perro_tipo_2.webp" alt="Perro caliente Tipo II" width="600" height="600" loading="lazy" decoding="async">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Tipo II</button></h3>
-                    <p>Tocineta, queso mozzarella, huevo, jamón, ripio y salsas.</p>
-                </article>
-
+                <template data-categoria="perros-tipos" data-tarjeta="referencia"></template>
             </div>
 
             <h3 class="sub-title">Elige tu Salchicha:</h3>
 
             <div class="sausage-grid">
-                <article class="mini-card"
-                    data-title="Hot Dog Alemán"
-                    data-desc="Salchicha Alemana de excelente calidad."
-                    data-label-1="Tipo I"
-                    data-label-2="Tipo II">
-                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Alemán</button></h4>
-                    <span class="price">$21.500</span>
-                </article>
-
-                <article class="mini-card"
-                    data-title="Hot Dog Polaco"
-                    data-desc="Salchicha Polaca (Sabor ahumado intenso)."
-                    data-label-1="Tipo I"
-                    data-label-2="Tipo II">
-                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Polaco</button></h4>
-                    <span class="price">$26.900</span>
-                </article>
-
-                <article class="mini-card"
-                    data-title="Hot Dog Kosaco"
-                    data-desc="Salchicha Kosaco (PICANTE 🌶️)."
-                    data-label-1="Tipo I"
-                    data-label-2="Tipo II">
-                    <h4><button type="button" class="card-btn" aria-haspopup="dialog">Hot Dog Kosaco</button></h4>
-                    <p class="desc"><strong class="spicy-tag">PICANTE 🌶️</strong></p>
-                    <span class="price">$26.900</span>
-                </article>
-
-                </div>
+                <template data-categoria="perros" data-tarjeta="perro"></template>
+            </div>
         </section>
 
         <hr class="divider">
@@ -295,28 +125,7 @@
             <h2 class="cat-title">Pepitos</h2>
             <p class="cat-desc">Pan Baguette relleno de Carne de Solomo / Pollo o Mixto, Jamón, Queso, Tocineta, Vegetales (Lechuga, Tomate, Cebolla caramelizada, Maíz, Aguacate) y Salsas.</p>
 
-            <article class="product-card"
-                data-label-1="Solomo"
-                data-label-2="Pollo"
-                data-label-3="Mixto">
-                <div class="photo-frame"><img src="img/pepito_20.webp" alt="Pepito 20 Centímetros" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Pepito 20 Centímetros</button></h3>
-                    <span class="price">$43.900</span>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-label-1="Solomo"
-                data-label-2="Pollo"
-                data-label-3="Mixto">
-                <div class="photo-frame"><img src="img/pepito_40.webp" alt="Pepito 40 Centímetros" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Pepito 40 Centímetros</button></h3>
-                    <p class="desc">¡Gigante para compartir!</p>
-                    <span class="price">$81.900</span>
-                </div>
-            </article>
+            <template data-categoria="pepitos" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -325,37 +134,7 @@
             <h2 class="cat-title">Picadas</h2>
             <p class="cat-desc">Acompañadas de Lechuga, Tomate, Cebolla Caramelizada, Aguacate, Papas a la Francesa, Queso Asado y Queso Mozzarella, 2 arepas fritas y las salsas de tu preferencia.</p>
 
-            <article class="product-card" data-iconos="utensils bacon bacon"
-                data-label-1="Para 2" data-price-1="$48.500"
-                data-label-2="Familiar" data-price-2="$89.900"
-                data-label-3="Jumbo" data-price-3="$172.900">
-                <div class="photo-frame"><img src="img/picada_cerdo.jpeg" alt="Picada de Cerdo y Chorizo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Picada de Cerdo y Chorizo</button></h3>
-                    <p class="desc">2 proteínas: Cerdo y Chorizo.</p>
-                    <ul class="size-list">
-                        <li><span>Para 2</span> <strong>$48.500</strong></li>
-                        <li><span>Familiar</span> <strong>$89.900</strong></li>
-                        <li><span>Jumbo</span> <strong>$172.900</strong></li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-label-1="Para 2" data-price-1="$48.500"
-                data-label-2="Familiar" data-price-2="$89.900"
-                data-label-3="Jumbo" data-price-3="$172.900">
-                <div class="photo-frame"><img src="img/picada.webp" alt="Picada Mixta" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Picada Mixta</button></h3>
-                    <p class="desc">4 proteínas: Solomo, Cerdo, Pollo y Chorizo.</p>
-                    <ul class="size-list">
-                        <li><span>Para 2</span> <strong>$48.500</strong></li>
-                        <li><span>Familiar</span> <strong>$89.900</strong></li>
-                        <li><span>Jumbo</span> <strong>$172.900</strong></li>
-                    </ul>
-                </div>
-            </article>
+            <template data-categoria="picadas" data-tarjeta="tamanos"></template>
         </section>
 
         <hr class="divider">
@@ -364,65 +143,7 @@
             <h2 class="cat-title">Planchas o Chuzos (2 unid)</h2>
             <p class="cat-desc">Pide la Proteína de tu preferencia bien sea en PLANCHA o en CHUZOS por el mismo valor, acompañada de Papas a la Francesa, Ensalada de Lechuga, Tomate y Aguacate, Arepa Frita, Queso Asado y las salsas de tu preferencia.</p>
 
-            <article class="product-card"
-                data-label-1="Fileteado"
-                data-label-2="Entero">
-                <div class="photo-frame"><img src="img/plancha_chorizo.webp" alt="Plancha de Chorizo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Chorizo</button></h3>
-                    <span class="price">$32.000</span>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-label-1="Solomo Redondo"
-                data-label-2="Chata (Tipo Churrasco)">
-                <div class="photo-frame"><img src="img/plancha_res.webp" alt="Plancha de Res" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Res</button></h3>
-                    <span class="price">$34.900</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="fire utensils lemon">
-                <div class="photo-frame"><img src="img/chuzo_res.jpeg" alt="Chuzo de Res" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Res</button></h3>
-                    <span class="price">$34.900</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_cerdo.webp" alt="Plancha de Cerdo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Cerdo</button></h3>
-                    <span class="price">$33.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/chuzo_cerdo.webp" alt="Chuzo de Cerdo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Cerdo</button></h3>
-                    <span class="price">$33.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/plancha_pollo.webp" alt="Plancha de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Plancha de Pollo</button></h3>
-                    <span class="price">$33.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/chuzo_pollo.webp" alt="Chuzo de Pollo" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chuzo de Pollo</button></h3>
-                    <span class="price">$33.000</span>
-                </div>
-            </article>
+            <template data-categoria="chuzos" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -431,50 +152,7 @@
             <h2 class="cat-title">Salchipapas</h2>
             <p class="cat-desc">Compuesto por 450gr de Papas a la Francesa, 2 Salchichas de muy buena calidad, 2 Huevos de Codorniz, Queso Mozzarella rallado sobre una cama de Lechuga finamente cortada y 2 rodajas de Tomate. ¡Las salsas las eliges tú!</p>
 
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_sencilla.webp" alt="Salchipapa Clásico" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Clásico</button></h3>
-                    <p class="desc">Papas, salchicha ahumada, queso, huevo codorniz.</p>
-                    <span class="price">$24.900</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_mini.webp" alt="Salchipapa Mini" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Mini</button></h3>
-                    <p class="desc">250gr de Papas a la Francesa, 1 Salchicha, 1 huevo de codorniz y Queso Mozzarella Rallado. No lleva vegetales.</p>
-                    <span class="price">$15.900</span>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-title="Salchipapa Especial"
-                data-label-1="Carne"
-                data-label-2="Pollo"
-                data-label-3="Chorizo"
-                data-label-4="Tocineta">
-                <div class="photo-frame"><img src="img/salchi_especial.webp" alt="Salchipapa Especial (con cebolla caramelizada)" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Especial (con cebolla caramelizada)</button></h3>
-                    <p class="desc">Elige tu proteína principal: Carne, Pollo, Chorizo o Tocineta.</p>
-                    <span class="price">$34.900</span>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-label-1="Carne"
-                data-label-2="Pollo"
-                data-label-3="Chorizo"
-                data-label-4="Tocineta">
-                <div class="photo-frame"><img src="img/salchi_especial.webp" alt="Salchipapa Mini Especial" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Salchipapa Mini Especial</button></h3>
-                    <p class="desc">La Salchipapa Especial (con cebolla caramelizada) en tamaño mini.</p>
-                    <span class="price">$24.900</span>
-                </div>
-            </article>
+            <template data-categoria="salchipapas" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -482,17 +160,7 @@
         <section id="especiales" class="category-block">
             <h2 class="cat-title">Sándwich Club House</h2>
 
-            <article class="product-card"
-                data-label-1="Sencillo" data-price-1="$34.900"
-                data-label-2="Con Papas" data-price-2="$42.500">
-                <div class="photo-frame"><img src="img/clubhouse.webp" alt="Sándwich Club House" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Sándwich Club House</button></h3>
-                    <span class="price">$34.900 / $42.500</span>
-                    <p class="desc price-note">Sencillo / Con papas</p>
-                    <p class="desc">Sándwich de dos pisos con Carne desmechada, Pollo desmechado, Lechuga, Tomate, Cebolla caramelizada, Jamón, Queso mozzarella y Tocineta.</p>
-                </div>
-            </article>
+            <template data-categoria="especiales" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -501,27 +169,7 @@
             <h2 class="cat-title">Chilón y Papa Ranch</h2>
 
             <div class="duo-grid">
-            <article class="product-card product-card--vertical"
-                data-label-1="Con Doritos"
-                data-label-2="Con Papas a la francesa">
-                <div class="photo-frame"><img src="img/chilon.webp" alt="Chilón" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Chilón</button></h3>
-                    <p class="desc">Carne desmechada, pico de gallo, guacamole, crema agria, jalapeño sobre papas.</p>
-                    <span class="price">$36.000</span>
-                </div>
-            </article>
-
-            <article class="product-card product-card--vertical"
-                data-label-1="Con Doritos"
-                data-label-2="Con Papas a la francesa">
-                <div class="photo-frame"><img src="img/papas_ranch.webp" alt="Papa Ranch" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Papa Ranch</button></h3>
-                    <p class="desc">Carne de solomo cortada y salteada con cebolla y pimentón, salchicha ranchera, queso costeño, aguacate, sobre una cama de papas a la Francesa.</p>
-                    <span class="price">$36.000</span>
-                </div>
-            </article>
+                <template data-categoria="chilon-papa-ranch" data-tarjeta="vertical"></template>
             </div>
 
             <p class="section-note">Pídelo con Doritos o Papas a la francesa.</p>
@@ -532,23 +180,7 @@
         <section id="maicito" class="category-block" data-nav="especiales">
             <h2 class="cat-title">Maicito</h2>
 
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/maicitos.webp" alt="Maicito" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Maicito</button></h3>
-                    <p class="desc">Filete de Pollo Cortado, con Maíz, Tocineta, Crema de Leche, Crema de Maíz, Queso Mozzarella Rallado Sobre una cama de Papas a la Francesa.</p>
-                    <span class="price">$36.000</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/maicitos.webp" alt="Maicito Mini" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Maicito Mini</button></h3>
-                    <p class="desc">El Maicito en tamaño mini.</p>
-                    <span class="price">$24.900</span>
-                </div>
-            </article>
+            <template data-categoria="maicito" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -556,29 +188,7 @@
         <section id="burrito" class="category-block" data-nav="especiales">
             <h2 class="cat-title">Burrito</h2>
 
-            <article class="product-card"
-                data-label-1="Carne"
-                data-label-2="Pollo"
-                data-label-3="Mixto">
-                <div class="photo-frame"><img src="img/burritos.webp" alt="Burrito" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burrito</button></h3>
-                    <p class="desc">Jamón, queso, tocineta, vegetales y papas. Pídelo de carne, pollo o mixto por $36.000.</p>
-                    <span class="price">$36.000</span>
-                </div>
-            </article>
-
-            <article class="product-card"
-                data-label-1="Carne"
-                data-label-2="Pollo"
-                data-label-3="Mixto">
-                <div class="photo-frame"><img src="img/burritos.webp" alt="Burrito Mini" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Burrito Mini</button></h3>
-                    <p class="desc">El Burrito en tamaño mini.</p>
-                    <span class="price">$24.900</span>
-                </div>
-            </article>
+            <template data-categoria="burrito" data-tarjeta="plato"></template>
         </section>
 
         <hr class="divider">
@@ -586,32 +196,7 @@
         <section id="infantil" class="category-block">
             <h2 class="cat-title">Menú Infantil</h2>
 
-            <article class="product-card" data-iconos="burger star leaf">
-                <div class="photo-frame"><img src="img/mini_burger.jpeg" alt="Mini Burger" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mini Burger</button></h3>
-                    <p class="desc">Carne de 60gr, lechuga, tomate, queso mozzarella y salsa a tu elección.</p>
-                    <span class="price">Consultar</span>
-                </div>
-            </article>
-
-            <article class="product-card" data-iconos="hotdog star cheese">
-                <div class="photo-frame"><img src="img/mini_hot_dog.jpeg" alt="Mini Hot Dog" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mini Hot Dog</button></h3>
-                    <p class="desc">Salchicha alemana, jamón, queso, tocineta, ripio y salsa a tu elección.</p>
-                    <span class="price">Consultar</span>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="photo-frame"><img src="img/salchi_mini.webp" alt="Mini Salchipapa" width="600" height="600" loading="lazy" decoding="async"></div>
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mini Salchipapa</button></h3>
-                    <p class="desc">250gr de Papas a la Francesa, 1 Salchicha de muy buena calidad, 1 huevo de codorniz y Queso Mozzarella Rallado.</p>
-                    <span class="price">$15.900</span>
-                </div>
-            </article>
+            <template data-categoria="infantil" data-tarjeta="plato"></template>
 
             <p class="section-note">Por <strong>$10.000</strong> llévalos en combo: Papitas + Gaseosa (250 ml) o Papitas + Hit Cajita (200 ml).</p>
         </section>
@@ -623,150 +208,7 @@
             <p class="cat-desc cat-desc--small">Precios: Pequeña (4 porciones) / Grande (8 porciones) / Familiar (12 porciones)</p>
 
             <div class="pizza-grid">
-                <article class="pizza-card"
-                    data-title="Pizza Clásica"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$34.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$53.000"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$75.000">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Clásica</button></h3>
-                        <p>Queso Mozzarella y Jamón.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$34.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$53.000</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$75.000</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Jamaicana"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$34.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$53.000"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$75.000">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Jamaicana</button></h3>
-                        <p>Queso Mozzarella y Bocadillo.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$34.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$53.000</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$75.000</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Hawaiana"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$39.900"
-                    data-label-2="Grande (8 porciones)" data-price-2="$64.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$86.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Hawaiana</button></h3>
-                        <p>Queso Mozzarella, Jamón, Pollo, Piña y Almíbar.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$39.900</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$64.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$86.500</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Granjera"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$42.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$69.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$91.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Granjera</button></h3>
-                        <p>Queso Mozzarella, Jamón, Pollo, Champiñones, Pimentón y Maíz.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$42.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$69.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$91.500</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Vegetariana"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$42.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$69.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$91.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Vegetariana</button></h3>
-                        <p>Queso Mozzarella, Cebolla, Pimentón, Tomate Frito, Maíz, Champiñones.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$42.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$69.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$91.500</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Ranchera"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$43.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$71.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$94.000">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Ranchera</button></h3>
-                        <p>Queso Mozzarella, Carne y Pollo Asado, Tocineta, Pimentón, Salsa Picante.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$43.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$71.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$94.000</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Mexicana"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$42.500"
-                    data-label-2="Grande (8 porciones)" data-price-2="$69.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$91.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Mexicana</button></h3>
-                        <p>Queso Mozzarella, Jamón, Carne Molida, Jalapeño y Cebolla.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$42.500</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$69.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$91.500</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card"
-                    data-title="Pizza Colombiana"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$44.000"
-                    data-label-2="Grande (8 porciones)" data-price-2="$73.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$95.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Colombiana</button></h3>
-                        <p>Queso Mozzarella, Jamón, Carne Molida, Champiñones, Maíz, Tocineta, Pimentón y Cebolla.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$44.000</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$73.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$95.500</span></div>
-                    </div>
-                </article>
-
-                <article class="pizza-card special"
-                    data-title="Pizza Delicious Food"
-                    data-label-1="Pequeña (4 porciones)" data-price-1="$46.000"
-                    data-label-2="Grande (8 porciones)" data-price-2="$75.500"
-                    data-label-3="Familiar (12 porciones)" data-price-3="$97.500">
-                    <div class="pizza-info">
-                        <h3><button type="button" class="card-btn" aria-haspopup="dialog">Delicious Food</button></h3>
-                        <p>Full equipada: Queso Mozzarella, Jamón, Pollo, Tocineta, Champiñones, Maíz, Chorizo, Pimentón y Cebolla.</p>
-                    </div>
-                    <div class="pizza-price-box">
-                        <div class="size-option"><span class="label">Pequeña<br>(4 porciones)</span><span class="value">$46.000</span></div>
-                        <div class="size-option"><span class="label">Grande<br>(8 porciones)</span><span class="value">$75.500</span></div>
-                        <div class="size-option"><span class="label">Familiar<br>(12 porciones)</span><span class="value">$97.500</span></div>
-                    </div>
-                </article>
-
+                <template data-categoria="pizzas" data-tarjeta="pizza" data-quitar="Pizza "></template>
             </div>
 
             <div class="pizza-extras">
@@ -783,82 +225,44 @@
 
             <div class="drink-group" data-icon="fas fa-glass-whiskey">
                 <h3 class="drink-group-title">🧃 Jugos Naturales (en agua o leche)</h3>
-                <div class="juice-price-card">
-                    <div class="price-option">
-                        <span class="base">En Agua</span>
-                        <span class="cost">$7.000</span>
-                    </div>
-                    <div class="separator"></div>
-                    <div class="price-option">
-                        <span class="base">En Leche</span>
-                        <span class="cost">$9.000</span>
-                    </div>
-                </div>
+                <div class="juice-price-card" data-mostrar-precios="jugos-precios"></div>
                 <div class="flavors-grid">
-                    <button type="button" class="flavor-tag" data-title="Jugo de Fresa" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Fresa</button>
-                    <button type="button" class="flavor-tag" data-title="Jugo de Mora" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Mora</button>
-                    <button type="button" class="flavor-tag" data-title="Jugo de Mango" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Mango</button>
-                    <button type="button" class="flavor-tag" data-title="Jugo de Guanábana" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Guanábana</button>
-                    <button type="button" class="flavor-tag" data-title="Jugo de Maracuyá" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Maracuyá</button>
-                    <button type="button" class="flavor-tag" data-title="Jugo de Mandarina" data-label-1="En Agua" data-price-1="$7.000" data-label-2="En Leche" data-price-2="$9.000" aria-haspopup="dialog">Mandarina</button>
+                    <template data-categoria="bebidas-jugos" data-tarjeta="bebida" data-precios="jugos-precios" data-quitar="Jugo de "></template>
                 </div>
             </div>
 
             <div class="drink-group" data-icon="fas fa-lemon">
                 <h3 class="drink-group-title">🍋 Limonadas</h3>
                 <div class="flavors-grid">
-                    <button type="button" class="flavor-tag" data-title="Limonada Natural" aria-haspopup="dialog"><span class="tag-name">Natural <small><span class="price">$7.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Limonada Cerezada" aria-haspopup="dialog"><span class="tag-name">Cerezada <small><span class="price">$10.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Limonada de Fresa" aria-haspopup="dialog"><span class="tag-name">Fresa <small><span class="price">$10.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Limonada de Maracuyá" aria-haspopup="dialog"><span class="tag-name">Maracuyá <small><span class="price">$10.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Limonada de Coco" aria-haspopup="dialog"><span class="tag-name">Coco <small><span class="price">$10.000</span></small></span></button>
+                    <template data-categoria="bebidas-limonadas" data-tarjeta="bebida" data-quitar="Limonada de |Limonada "></template>
                 </div>
             </div>
 
             <div class="drink-group" data-icon="fas fa-star">
                 <h3 class="drink-group-title">🍫 Milo</h3>
                 <div class="flavors-grid">
-                    <button type="button" class="flavor-tag" data-title="Milo frío" aria-haspopup="dialog"><span class="tag-name">Milo frío <small><span class="price">$9.000</span></small></span></button>
+                    <template data-categoria="bebidas-milo" data-tarjeta="bebida"></template>
                 </div>
             </div>
 
             <div class="drink-group" data-icon="fas fa-wine-bottle">
                 <h3 class="drink-group-title">🥤 Gaseosas</h3>
                 <div class="flavors-grid">
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Coca Cola" data-label-1="400 ml" data-price-1="$5.000" data-label-2="1.5 lt" data-price-2="$10.000" aria-haspopup="dialog"><span class="tag-name">Coca Cola <small>400 ml <b>$5.000</b> · 1.5 lt <b>$10.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Quatro" data-label-1="400 ml" data-price-1="$4.500" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Quatro <small>400 ml <b>$4.500</b> · 1.5 lt <b>$9.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Sprite" data-label-1="400 ml" data-price-1="$4.500" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Sprite <small>400 ml <b>$4.500</b> · 1.5 lt <b>$9.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Colombiana" data-label-1="Mini 250 ml" data-price-1="$3.000" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Colombiana <small>Mini 250 ml <b>$3.000</b> · 1.5 lt <b>$9.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Manzana" data-label-1="Mini 250 ml" data-price-1="$3.000" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Manzana <small>Mini 250 ml <b>$3.000</b> · 1.5 lt <b>$9.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Uva" data-label-1="Mini 250 ml" data-price-1="$3.000" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Uva <small>Mini 250 ml <b>$3.000</b> · 1.5 lt <b>$9.000</b></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Gaseosa Naranja" data-label-1="Mini 250 ml" data-price-1="$3.000" data-label-2="1.5 lt" data-price-2="$9.000" aria-haspopup="dialog"><span class="tag-name">Naranja <small>Mini 250 ml <b>$3.000</b> · 1.5 lt <b>$9.000</b></small></span></button>
+                    <template data-categoria="bebidas-gaseosas" data-tarjeta="bebida" data-quitar="Gaseosa "></template>
                 </div>
             </div>
 
             <div class="drink-group" data-icon="fas fa-beer">
                 <h3 class="drink-group-title">🍺 Cervezas</h3>
                 <div class="flavors-grid">
-                    <button type="button" class="flavor-tag" data-title="Águila Light" aria-haspopup="dialog"><span class="tag-name">Águila Light <small>330 ml · <span class="price">$5.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Águila Negra" aria-haspopup="dialog"><span class="tag-name">Águila Negra <small>330 ml · <span class="price">$5.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Club Colombia" aria-haspopup="dialog"><span class="tag-name">Club Colombia <small>330 ml · <span class="price">$6.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Cola&amp;Pola" aria-haspopup="dialog"><span class="tag-name">Cola&amp;Pola <small>330 ml · <span class="price">$5.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Pilsen" aria-haspopup="dialog"><span class="tag-name">Pilsen <small>330 ml · <span class="price">$5.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Coronita" aria-haspopup="dialog"><span class="tag-name">Coronita <small>210 ml · <span class="price">$6.000</span></small></span></button>
-                    <button type="button" class="flavor-tag" data-title="Smirnoff" aria-haspopup="dialog"><span class="tag-name">Smirnoff <small>275 ml · <span class="price">$14.000</span></small></span></button>
+                    <template data-categoria="bebidas-cervezas" data-tarjeta="bebida"></template>
                 </div>
             </div>
 
             <div class="drink-group" data-icon="fas fa-tint">
                 <h3 class="drink-group-title">💧 Otras Bebidas</h3>
                 <div class="drinks-grid">
-                    <button type="button" class="drink-item" data-title="Jugos Hit" data-label-1="Cajita 200 ml" data-price-1="$3.000" data-label-2="Personal 400 ml" data-price-2="$4.500" data-label-3="Caja litro" data-price-3="$7.500" aria-haspopup="dialog"><i class="fas fa-wine-glass-alt" aria-hidden="true"></i> <span class="tag-name">Jugos Hit <small>Cajita 200 ml <b>$3.000</b> · Personal 400 ml <b>$4.500</b> · Caja litro <b>$7.500</b></small></span></button>
-                    <button type="button" class="drink-item" data-title="Jugo Del Valle Naranja" aria-haspopup="dialog"><i class="fas fa-lemon" aria-hidden="true"></i> <span class="tag-name">Del Valle (Naranja) <small>1.5 lt · <span class="price">$7.500</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Gatorade" aria-haspopup="dialog"><i class="fas fa-bolt" aria-hidden="true"></i> <span class="tag-name">Gatorade <small>500 ml · <span class="price">$6.000</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Mr. Tea" aria-haspopup="dialog"><i class="fas fa-leaf" aria-hidden="true"></i> <span class="tag-name">Mr. Tea <small>500 ml · <span class="price">$5.000</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Agua sin gas" aria-haspopup="dialog"><i class="fas fa-tint" aria-hidden="true"></i> <span class="tag-name">Agua sin gas <small>Pool 600 ml · <span class="price">$3.000</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Agua Brisa Saborizada" aria-haspopup="dialog"><i class="fas fa-tint" aria-hidden="true"></i> <span class="tag-name">Agua Brisa Saborizada <small>600 ml · <span class="price">$4.500</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Bretaña" aria-haspopup="dialog"><i class="fas fa-cocktail" aria-hidden="true"></i> <span class="tag-name">Bretaña <small>300 ml · <span class="price">$4.500</span></small></span></button>
-                    <button type="button" class="drink-item" data-title="Malta" aria-haspopup="dialog"><i class="fas fa-wine-bottle" aria-hidden="true"></i> <span class="tag-name">Malta <small>330 ml · <span class="price">$4.500</span></small></span></button>
+                    <template data-categoria="bebidas-otras" data-tarjeta="bebida-icono" data-quitar="Jugo "></template>
                 </div>
             </div>
 
@@ -874,26 +278,7 @@
             <h2 class="cat-title">Postres</h2>
             <p class="cat-desc">¡El final dulce perfecto! No te quedes con el antojo.</p>
 
-            <article class="product-card product-card--highlight"
-                data-consulta="Hola, ¿qué postre tienen hoy?">
-                <div class="photo-frame">
-                    <img src="img/postre2.webp" alt="Postre del Día" width="600" height="600" loading="lazy" decoding="async">
-                    <div class="today-badge">
-                        ¡Hoy Tenemos! 👇
-                    </div>
-                </div>
-
-                <div class="details">
-                    <h3><button type="button" class="card-btn" aria-haspopup="dialog">🎂 Pregunta por el Postre del Día</button></h3>
-                    <p class="desc">
-                        Cada día preparamos algo delicioso y diferente.
-                        <strong>¿Torta de chocolate? ¿Tres leches?</strong>
-                        ¡Pregúntanos qué horneamos hoy!
-                    </p>
-                    <span class="price price--dark">Ver Opción de Hoy</span>
-                </div>
-            </article>
-
+            <template data-categoria="postres" data-tarjeta="postre"></template>
         </section>
 
         <hr class="divider">
@@ -976,6 +361,7 @@
                     <p>Elige tus platos favoritos y aparecerán aquí.</p>
                     <button type="button" class="primary-btn" data-cerrar>Ver la carta</button>
                 </div>
+                <p class="order-notice" role="status" data-quitados hidden></p>
                 <ul id="carrito-lista" class="cart-list"></ul>
             </div>
             <footer id="carrito-pie" class="order-footer">
@@ -1038,6 +424,7 @@
                 <button type="button" class="order-close" data-cerrar aria-label="Cerrar">&times;</button>
             </header>
             <div class="order-body">
+                <p class="order-notice" role="status" data-quitados hidden></p>
                 <h3 class="suggest-title">🍟 ¿Deseas añadir papitas con queso mozzarella?</h3>
                 <div id="sugerencia-papitas" class="suggest-list"></div>
                 <h3 class="suggest-title">🥤 ¿Deseas añadir bebidas?</h3>

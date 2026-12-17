@@ -1,0 +1,376 @@
+# Configuración del panel Pages CMS (https://pagescms.org/docs)
+# Cada categoría de la carta es una sección del panel. Todas guardan en data/productos.json.
+#
+# CUIDADO antes de cambiar algo aquí:
+# - "merge: true" es obligatorio: sin él, guardar una categoría borra todas las demás.
+# - Al guardar, el panel elimina de cada producto los datos que no estén declarados en "fields".
+#   Por eso los campos que la clienta no debe tocar están declarados con "hidden: true".
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: 'Panel: agregar {filename}'
+      update: 'Panel: actualizar {name}'
+      delete: 'Panel: borrar {filename}'
+      rename: 'Panel: renombrar {oldFilename}'
+
+# Al subir una foto, .github/workflows/fotos.yml la recorta a cuadrado y la comprime
+media:
+  - name: fotos
+    label: Fotos de productos
+    input: img/productos
+    output: img/productos
+    extensions: [jpg, jpeg, png, webp]
+    rename: random # Los celulares repiten nombres ("image.jpg"): así una foto nunca reemplaza a otra
+    maxsize: 15MB
+
+components:
+  # --- Campos ---
+  id: # Fijo en los productos actuales; lo usan el carrito y config.js
+    type: string
+    hidden: true
+  idAutomatico: # Los productos nuevos reciben el suyo al crearlos
+    type: uuid
+    hidden: true
+  nombre:
+    type: string
+    label: Nombre
+    required: true
+    options:
+      maxlength: 80
+  disponible:
+    type: boolean
+    label: Disponible
+    description: 'Apágalo si se agotó. Sale como **Agotado** y nadie puede pedirlo.'
+    default: true
+  precio:
+    type: number
+    label: Precio
+    description: 'Solo números, sin puntos: `24900`. Si lo dejas vacío, sale como "por confirmar".'
+    options:
+      min: 500
+      max: 2000000
+  descripcion:
+    type: text
+    label: Descripción
+    description: 'Qué trae el producto. Donde diga `{precio}`, la página pone el precio sola.'
+    options:
+      maxlength: 400
+  foto:
+    type: image
+    label: Foto
+    description: 'Se recorta al centro, en cuadrado. Deja el plato en el medio. Tarda unos minutos en verse.'
+    options:
+      media: fotos
+  opciones:
+    type: object
+    label: Opciones
+    description: 'Tamaños o sabores para elegir. Si una opción no lleva precio, cuesta lo mismo que el producto.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre} {precio}'
+    fields:
+      - name: nombre
+        component: nombre
+      - name: precio
+        component: precio
+        description: 'Solo números, sin puntos: `24900`.'
+  oculto:
+    type: string
+    hidden: true
+
+  # --- Tipos de producto ---
+  plato:
+    type: object
+    label: Productos
+    description: 'Toca un producto para editarlo. Al terminar, toca **Guardar**.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - { name: disponible, component: disponible }
+      - { name: precio, component: precio }
+      - { name: opciones, component: opciones }
+      - { name: descripcion, component: descripcion }
+      - { name: foto, component: foto }
+      - name: etiqueta
+        component: oculto
+      - name: iconos
+        component: oculto
+      - name: textoSinPrecio
+        component: oculto
+      - name: consulta
+        component: oculto
+      - name: elige
+        type: number
+        hidden: true
+      - name: eligeDe
+        component: oculto
+        list: true
+  perro:
+    type: object
+    label: Productos
+    description: 'Toca un producto para editarlo. Al terminar, toca **Guardar**.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - { name: disponible, component: disponible }
+      - { name: precio, component: precio }
+      - name: opciones
+        component: opciones
+        default: [{ nombre: Tipo I }, { nombre: Tipo II }]
+      - { name: descripcion, component: descripcion }
+      - name: etiqueta
+        component: oculto
+  referencia:
+    type: object
+    label: Productos
+    description: 'Explican qué trae cada tipo de perro. No se piden: solo informan.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - name: disponible
+        component: disponible
+        hidden: true
+      - { name: descripcion, component: descripcion }
+      - { name: foto, component: foto }
+  pizza:
+    type: object
+    label: Productos
+    description: 'Toca un producto para editarlo. Al terminar, toca **Guardar**.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - { name: disponible, component: disponible }
+      - name: opciones
+        component: opciones
+        label: Tamaños y precios
+        description: Escribe el precio de cada tamaño.
+        default: [{ nombre: Pequeña (4 porciones) }, { nombre: Grande (8 porciones) }, { nombre: Familiar (12 porciones) }]
+      - name: precio
+        component: precio
+        label: Precio único
+        description: Solo si la pizza no tiene tamaños.
+      - name: descripcion
+        component: descripcion
+        label: Ingredientes
+        description: Qué trae la pizza.
+  bebida:
+    type: object
+    label: Productos
+    description: 'Toca un producto para editarlo. Al terminar, toca **Guardar**.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - { name: disponible, component: disponible }
+      - { name: precio, component: precio }
+      - name: presentacion
+        type: string
+        label: Tamaño
+        description: "Opcional. Ejemplo: 330 ml."
+        options:
+          maxlength: 40
+      - { name: opciones, component: opciones }
+      - name: icono
+        component: oculto
+  jugo:
+    type: object
+    label: Productos
+    description: 'Todos cuestan lo mismo: el precio se cambia arriba, en **Precios de los jugos**.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{nombre}'
+    fields:
+      - { name: id, component: id }
+      - { name: idAutomatico, component: idAutomatico }
+      - { name: nombre, component: nombre }
+      - { name: disponible, component: disponible }
+
+content:
+  - name: comidas
+    label: Comidas
+    type: group
+    items:
+      - name: entradas
+        label: Entradas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: entradas, component: plato }
+      - name: hamburguesas
+        label: Hamburguesas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: hamburguesas, component: plato }
+      - name: perros
+        label: Perros calientes
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: perros, component: perro }
+      - name: perros-tipos
+        label: 'Perros: Tipo I y Tipo II'
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: perros-tipos, component: referencia }
+      - name: pepitos
+        label: Pepitos
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: pepitos, component: plato }
+      - name: picadas
+        label: Picadas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: picadas, component: plato }
+      - name: chuzos
+        label: Planchas y chuzos
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: chuzos, component: plato }
+      - name: salchipapas
+        label: Salchipapas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: salchipapas, component: plato }
+      - name: especiales
+        label: Sándwich Club House
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: especiales, component: plato }
+      - name: chilon-papa-ranch
+        label: Chilón y Papa Ranch
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: chilon-papa-ranch, component: plato }
+      - name: maicito
+        label: Maicito
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: maicito, component: plato }
+      - name: burrito
+        label: Burrito
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: burrito, component: plato }
+      - name: infantil
+        label: Menú infantil
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: infantil, component: plato }
+      - name: pizzas
+        label: Pizzas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: pizzas, component: pizza }
+      - name: postres
+        label: Postres
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: postres, component: plato }
+  - name: bebidas
+    label: Bebidas
+    type: group
+    items:
+      - name: bebidas-jugos
+        label: Jugos naturales
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - name: jugos-precios
+            component: opciones
+            label: Precios de los jugos
+            description: Valen para todos los jugos naturales.
+          - { name: bebidas-jugos, component: jugo }
+      - name: bebidas-limonadas
+        label: Limonadas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: bebidas-limonadas, component: bebida }
+      - name: bebidas-milo
+        label: Milo
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: bebidas-milo, component: bebida }
+      - name: bebidas-gaseosas
+        label: Gaseosas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: bebidas-gaseosas, component: bebida }
+      - name: bebidas-cervezas
+        label: Cervezas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: bebidas-cervezas, component: bebida }
+      - name: bebidas-otras
+        label: Otras bebidas
+        type: file
+        path: data/productos.json
+        operations: false # Nadie puede borrar el archivo completo
+        fields:
+          - { name: bebidas-otras, component: bebida }

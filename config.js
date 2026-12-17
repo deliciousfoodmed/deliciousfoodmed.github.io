@@ -2,7 +2,7 @@
    CONFIGURACIÓN DE LA CARTA
    Este es el único archivo que hay que tocar para cambiar el
    número de WhatsApp, las salsas, las adiciones y los pagos.
-   (Los precios de los productos están en index.html)
+   (Los productos y sus precios están en data/productos.json)
    ========================================================= */
 const CONFIG = {
     // Número que recibe los pedidos: 57 (Colombia) + celular, sin espacios ni signos
@@ -40,15 +40,15 @@ const CONFIG = {
     },
 
     // Sugerencias que aparecen justo antes de enviar el pedido
-    papitas: { nombre: 'Papitas con queso mozzarella', precio: 7500 },
-    // Si la bebida tiene varias presentaciones, "opcion" dice cuál se ofrece
+    papitas: { id: 'papitas-queso-mozzarella', nombre: 'Papitas con queso mozzarella', precio: 7500 },
+    // "id" es el de data/productos.json. Si la bebida tiene varias presentaciones, "opcion" dice cuál se ofrece
     bebidasSugeridas: [
-        { nombre: 'Gaseosa Coca Cola', opcion: '400 ml' },
-        { nombre: 'Gaseosa Coca Cola', opcion: '1.5 lt' },
-        { nombre: 'Gaseosa Colombiana', opcion: 'Mini 250 ml' },
-        { nombre: 'Limonada Natural' },
-        { nombre: 'Jugos Hit', opcion: 'Personal 400 ml' },
-        { nombre: 'Agua sin gas' },
+        { id: 'gaseosa-coca-cola', opcion: '400 ml' },
+        { id: 'gaseosa-coca-cola', opcion: '1.5 lt' },
+        { id: 'gaseosa-colombiana', opcion: 'Mini 250 ml' },
+        { id: 'limonada-natural' },
+        { id: 'jugos-hit', opcion: 'Personal 400 ml' },
+        { id: 'agua-sin-gas' },
     ],
 
     // Formas de pago. Con "Efectivo" se pregunta además con cuánto paga
