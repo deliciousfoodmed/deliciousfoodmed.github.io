@@ -1,30 +1,59 @@
-// main.js se carga con "defer": cuando se ejecuta, el HTML ya está listo.
+// Comportamiento de la carta: imágenes, navegación, buscador y ventana de producto.
+// Se carga después de config.js y carrito.js, con el HTML ya listo.
 
-const PHONE_NUMBER = '573027569197';
 const FALLBACK_IMG = 'img/logo.jpg';
-const DEFAULT_DRINK_ICON = 'fas fa-glass-whiskey'; // Para sabores sin ícono propio (Mora, Mango...)
+const SELECTOR_ITEMS = '.product-card, .pizza-card, .mini-card, .reference-card, .drink-item, .flavor-tag';
+const DEFAULT_DRINK_ICON = 'fas fa-glass-whiskey'; // Para bebidas sin ícono propio
 
-const whatsappLink = (mensaje) => `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+// El número sale siempre de config.js
+document.querySelector('.whatsapp-float').href = `https://wa.me/${CONFIG.whatsapp}`;
+
+// La burbuja de ubicación y "Cómo llegar" aparecen solo si config.js tiene el enlace de Google Maps
+document.querySelectorAll('[data-ubicacion]').forEach((enlace) => {
+    enlace.hidden = !CONFIG.ubicacion;
+    if (CONFIG.ubicacion) enlace.href = CONFIG.ubicacion;
+});
 
 // --- 1. FIX PARA IPHONE ---
 // Necesario para que el efecto CSS :active funcione al tocar en iOS
 document.body.addEventListener('touchstart', () => {}, { passive: true });
 
-// --- 2. IMÁGENES ROTAS: mostrar el logo en su lugar ---
-const ponerLogo = (img) => {
-    if (img.classList.contains('img-fallback')) return; // Evita un bucle si el logo también falla
-    img.classList.add('img-fallback');
-    img.src = FALLBACK_IMG;
+// --- 2. PRODUCTOS SIN FOTO: una ilustración distinta para cada uno ---
+// Los íconos salen de data-iconos (index.html) o, si no tiene, de su sección. Cuando la foto
+// exista en la carpeta img, tapará la ilustración sin tener que cambiar nada.
+const ICONOS_POR_SECCION = {
+    perros: 'hotdog pepper-hot fire',
+    pizzas: 'pizza-slice cheese leaf',
+};
+const TONOS_ILUSTRACION = 4; // Combinaciones de color definidas en style.css
+
+const ilustracionDe = new Map(); // tarjeta HTML -> ilustración
+document.querySelectorAll('.product-card[data-iconos], .pizza-card, .mini-card').forEach((item, indice) => {
+    const iconos = item.dataset.iconos || ICONOS_POR_SECCION[item.closest('.category-block').id];
+    const ilustracion = crear('div', { className: `illustration illustration--${(indice % TONOS_ILUSTRACION) + 1}` },
+        ...iconos.split(' ').map((icono) => crear('i', { className: `fas fa-${icono}` })));
+    ilustracion.setAttribute('aria-hidden', 'true');
+    ilustracionDe.set(item, ilustracion);
+    item.querySelector('.photo-frame')?.prepend(ilustracion);
+});
+
+const ocultarFoto = (img) => {
+    if (img.closest('.photo-frame')?.querySelector('.illustration')) {
+        img.hidden = true;
+    } else if (!img.classList.contains('img-fallback')) { // Evita un bucle si el logo también falla
+        img.classList.add('img-fallback');
+        img.src = FALLBACK_IMG;
+    }
 };
 
 // Los errores de imagen no "burbujean", por eso se escuchan en fase de captura
 document.addEventListener('error', (e) => {
-    if (e.target instanceof HTMLImageElement) ponerLogo(e.target);
+    if (e.target instanceof HTMLImageElement) ocultarFoto(e.target);
 }, true);
 
 // Imágenes que fallaron antes de que cargara este archivo
 document.querySelectorAll('img[src]').forEach((img) => {
-    if (img.complete && img.naturalHeight === 0) ponerLogo(img);
+    if (img.complete && img.naturalHeight === 0) ocultarFoto(img);
 });
 
 // --- 3. NAVEGACIÓN: resaltar la categoría visible ---
@@ -42,7 +71,9 @@ const initScrollSpy = () => {
 
         sections.forEach((section) => {
             const inicio = section.offsetTop;
-            if (posicion >= inicio && posicion < inicio + section.clientHeight) current = section.id;
+            if (posicion >= inicio && posicion < inicio + section.clientHeight) {
+                current = section.dataset.nav || section.id; // Varias secciones pueden compartir botón
+            }
         });
 
         if (current === lastId) return;
@@ -71,85 +102,192 @@ const initScrollSpy = () => {
     }, { passive: true });
 };
 
-// --- 4. VENTANA DE PRODUCTO ---
-const obtenerOpciones = ({ dataset }) => {
-    const opciones = [
-        { label: 'Personal', price: dataset.pPersonal },
-        { label: 'Grande', price: dataset.pGrande },
-        { label: 'Familiar', price: dataset.pFamiliar },
-    ];
-    for (let i = 1; i <= 3; i++) {
-        opciones.push({ label: dataset[`label-${i}`], price: dataset[`price-${i}`] });
-    }
-    return opciones.filter(({ label, price }) => label && price);
+// --- 4. BUSCADOR ---
+const initBuscador = () => {
+    const menu = document.querySelector('.menu-container');
+    const buscador = document.getElementById('buscador');
+    const sinResultados = document.getElementById('sin-resultados');
+    const normalizar = (texto) => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // Cada producto se encuentra por su nombre, su descripción o su categoría
+    const items = [...menu.querySelectorAll(SELECTOR_ITEMS)].map((item) => ({
+        item,
+        texto: normalizar([
+            item.dataset.title,
+            item.textContent,
+            item.closest('.category-block').querySelector('.cat-title').textContent,
+            item.closest('.drink-group')?.querySelector('.drink-group-title').textContent,
+        ].join(' ')),
+    }));
+    const bloques = [...menu.querySelectorAll('.category-block, .drink-group')];
+
+    const filtrar = () => {
+        const palabras = normalizar(buscador.value).split(/\s+/).filter(Boolean);
+        let encontrados = 0;
+
+        items.forEach(({ item, texto }) => {
+            item.hidden = !palabras.every((palabra) => texto.includes(palabra));
+            if (!item.hidden) encontrados++;
+        });
+        bloques.forEach((bloque) => {
+            bloque.hidden = !items.some(({ item }) => !item.hidden && bloque.contains(item));
+        });
+
+        menu.classList.toggle('is-searching', palabras.length > 0);
+        sinResultados.hidden = encontrados > 0;
+        sinResultados.textContent = encontrados > 0 ? '' : `No encontramos "${buscador.value.trim()}" en la carta. Prueba con otra palabra.`;
+    };
+
+    buscador.addEventListener('input', filtrar);
+    buscador.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') buscador.blur(); // Oculta el teclado del celular
+    });
+
+    // Al saltar a una categoría se quita el filtro, para que la sección exista en pantalla
+    document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
+        enlace.addEventListener('click', () => {
+            if (!buscador.value) return;
+            buscador.value = '';
+            filtrar();
+        });
+    });
 };
 
+// --- 5. VENTANA DE PRODUCTO ---
 const initModal = () => {
     const modal = document.getElementById('product-modal');
     const dialog = modal.querySelector('.modal-content');
     const modalImg = document.getElementById('modal-img');
     const modalIcon = document.getElementById('modal-icon');
+    const modalIlustracion = document.getElementById('modal-ilustracion');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
-    const modalPrice = document.getElementById('modal-price');
-    const modalWs = document.getElementById('modal-whatsapp');
-    const standardFooter = document.getElementById('modal-standard-footer');
-    const multiOptions = document.getElementById('modal-multi-options');
-    const optionsContainer = document.getElementById('options-container');
+    const modalForm = document.getElementById('modal-form');
+    const modalCantidad = document.getElementById('modal-cantidad');
+    const modalTotal = document.getElementById('modal-total');
+    const pieAgregar = document.getElementById('modal-agregar');
+    const pieConsulta = document.getElementById('modal-consulta');
     let botonOrigen = null;
+    let producto = null;
+    let cantidad = 1;
 
-    const crearBotonOpcion = (title, { label, price }) => {
-        const btn = document.createElement('a');
-        btn.className = 'size-btn';
-        btn.href = whatsappLink(`Hola, quiero pedir: ${title} - Opción: ${label} (${price})`);
-        btn.target = '_blank';
-        btn.rel = 'noopener';
+    // Grupo de casillas: una sola respuesta (radio) o varias (checkbox)
+    const crearGrupo = (titulo, tipo, name, filas) => crear('fieldset', { className: 'option-group' },
+        crear('legend', {}, titulo),
+        ...filas.map(({ texto, precio }) => {
+            const fila = crear('label', { className: 'option-row' },
+                crear('input', { type: tipo, name, value: texto, required: tipo === 'radio' }),
+                crear('span', {}, texto));
+            if (precio !== undefined) fila.append(crear('span', { className: 'btn-price' }, precio));
+            return fila;
+        }));
 
-        const precio = document.createElement('span');
-        precio.className = 'btn-price';
-        precio.textContent = price;
+    const marcados = (name) => [...modalForm.querySelectorAll(`[name="${name}"]:checked`)].map((x) => x.value);
 
-        btn.append(`${label} `, precio);
-        return btn;
+    const lineaActual = () => nuevaLinea(producto.nombre, {
+        opcion: marcados('opcion')[0] || '',
+        elecciones: marcados('eleccion'),
+        salsas: marcados('salsa'),
+        adiciones: marcados('adicion'),
+        cantidad,
+    });
+
+    const actualizar = () => {
+        // "Elige 2": al completar la cantidad se bloquean las demás casillas
+        const elecciones = [...modalForm.querySelectorAll('[name="eleccion"]')];
+        if (elecciones.length) {
+            const faltan = producto.elige - marcados('eleccion').length;
+            elecciones.forEach((x) => { x.disabled = faltan === 0 && !x.checked; });
+            elecciones.find((x) => !x.disabled).setCustomValidity(faltan ? `Elige ${producto.elige} opciones.` : '');
+            elecciones.slice(1).forEach((x) => x.setCustomValidity(''));
+            if (!faltan) elecciones.forEach((x) => x.setCustomValidity(''));
+        }
+
+        pintarCantidad(modalCantidad, cantidad, producto.nombre, (nueva) => {
+            cantidad = nueva;
+            actualizar();
+            modalCantidad.querySelector('.qty-btn:last-child').focus();
+        });
+
+        const linea = lineaActual();
+        const faltaOpcion = producto.opciones.length > 0 && !linea.opcion;
+        const precio = faltaOpcion ? null : precioUnitario(linea);
+        modalTotal.textContent = precio === null ? '' : formatoPesos(precio * cantidad);
     };
 
-    const abrirModal = (item) => {
-        const title = item.dataset.title
-            || item.querySelector('h3')?.innerText.trim()
-            || item.innerText.trim().split('\n')[0];
-        const desc = item.dataset.desc || item.querySelector('.desc')?.textContent.trim() || '';
+    const pintarFormulario = () => {
+        const grupos = [];
+        if (producto.opciones.length) {
+            grupos.push(crearGrupo('Elige una opción', 'radio', 'opcion',
+                producto.opciones.map(({ label, precio }) => ({ texto: label, precio: textoPrecio(precio) }))));
+        }
+        if (producto.elige) {
+            grupos.push(crearGrupo(`Elige ${producto.elige}`, 'checkbox', 'eleccion',
+                producto.eligeDe.map((texto) => ({ texto }))));
+        }
+        if (producto.salsas.length) {
+            const salsas = crearGrupo(producto.tituloSalsas, 'checkbox', 'salsa',
+                producto.salsas.map((texto) => ({ texto })));
+            salsas.classList.add('option-group--inline');
+            if (producto.botonTodas) {
+                salsas.querySelector('legend').after(crear('label', { className: 'option-row option-row--all' },
+                    crear('input', { type: 'checkbox', name: 'todas-las-salsas' }),
+                    crear('span', {}, 'Todas las salsas')));
+            }
+            grupos.push(salsas);
+        }
+        if (producto.adiciones.length) {
+            const esCombo = producto.adiciones.some(({ combo }) => combo);
+            grupos.push(crearGrupo(esCombo ? 'Llévalo en combo (opcional)' : 'Adiciones', 'checkbox', 'adicion',
+                producto.adiciones.map(({ nombre, precio }) => ({ texto: nombre, precio: `+${formatoPesos(precio)}` }))));
+        }
+        if (!producto.opciones.length) {
+            grupos.unshift(crear('p', { className: 'modal-price' },
+                producto.precio === null ? 'Precio por confirmar' : formatoPesos(producto.precio)));
+        }
+        modalForm.replaceChildren(...grupos);
+        actualizar();
+    };
 
-        // Foto para los platos, ícono gigante para bebidas y sabores
+    const abrirModal = (item, origen) => {
+        producto = productoDe.get(item) || null;
+        cantidad = 1;
+        const { consulta } = item.dataset;
+        const { nombre, descripcion } = producto || leerProducto(item);
+
+        // Foto del plato (o su ilustración si no tiene) e ícono gigante para las bebidas
         const usaIcono = item.matches('.drink-item, .flavor-tag');
-        modalImg.hidden = usaIcono;
+        const foto = item.querySelector('img:not([hidden])');
+        const ilustracion = !foto && ilustracionDe.get(item);
+        modalImg.hidden = !foto;
         modalIcon.hidden = !usaIcono;
+        modalIlustracion.hidden = !ilustracion;
         modalImg.removeAttribute('src'); // Evita ver por un instante la foto anterior
         if (usaIcono) {
-            modalIcon.className = item.querySelector('i')?.className || DEFAULT_DRINK_ICON;
-        } else {
+            modalIcon.className = item.querySelector('i')?.className
+                || item.closest('[data-icon]')?.dataset.icon
+                || DEFAULT_DRINK_ICON;
+        } else if (foto) {
             modalImg.classList.remove('img-fallback');
-            modalImg.src = item.querySelector('img')?.src || FALLBACK_IMG;
-            modalImg.alt = title;
-        }
-
-        modalTitle.textContent = title;
-        modalDesc.textContent = desc;
-
-        // Varios tamaños u opciones, o un solo precio
-        const opciones = obtenerOpciones(item);
-        const tieneOpciones = opciones.length > 0;
-        standardFooter.hidden = tieneOpciones;
-        multiOptions.hidden = !tieneOpciones;
-        if (tieneOpciones) {
-            optionsContainer.replaceChildren(...opciones.map((opcion) => crearBotonOpcion(title, opcion)));
+            modalImg.src = foto.src;
+            modalImg.alt = nombre;
         } else {
-            modalPrice.textContent = item.querySelector('.price')?.textContent || 'Consultar';
-            modalWs.href = whatsappLink(`Hola, me gustaría pedir: ${title}`);
+            modalIlustracion.replaceChildren(ilustracion.cloneNode(true));
         }
 
-        botonOrigen = item.matches('button') ? item : item.querySelector('.card-btn');
+        modalTitle.textContent = nombre;
+        modalDesc.textContent = descripcion;
+        modalDesc.hidden = !descripcion;
+
+        pieAgregar.hidden = !producto;
+        pieConsulta.hidden = !consulta;
+        if (consulta) document.getElementById('modal-whatsapp').href = whatsappLink(consulta);
+        if (producto) pintarFormulario();
+        else modalForm.replaceChildren();
+
+        botonOrigen = origen || (item.matches('button') ? item : item.querySelector('.card-btn'));
         modal.classList.add('active');
-        dialog.scrollTop = 0;
+        dialog.querySelector('.modal-body').scrollTop = 0;
         dialog.focus({ preventScroll: true });
     };
 
@@ -160,7 +298,7 @@ const initModal = () => {
 
     // Mantiene el tabulador dentro de la ventana mientras está abierta
     const retenerFoco = (e) => {
-        const controles = [...dialog.querySelectorAll('a[href], button')]
+        const controles = [...dialog.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled)')]
             .filter((el) => el.getClientRects().length > 0);
         const primero = controles[0];
         const ultimo = controles[controles.length - 1];
@@ -175,8 +313,57 @@ const initModal = () => {
         }
     };
 
-    document.querySelectorAll('.product-card, .pizza-card, .drink-item, .flavor-tag, .mini-card, .reference-card')
-        .forEach((item) => item.addEventListener('click', () => abrirModal(item)));
+    modalForm.addEventListener('change', ({ target }) => {
+        const casillas = (name) => [...modalForm.querySelectorAll(`[name="${name}"]`)];
+
+        // "Todas las salsas" marca o desmarca todas; si luego se quita una, deja de estar marcada
+        if (target.name === 'todas-las-salsas') casillas('salsa').forEach((x) => { x.checked = target.checked; });
+        casillas('todas-las-salsas').forEach((x) => { x.checked = casillas('salsa').every((salsa) => salsa.checked); });
+
+        // Solo un combo a la vez: al marcar uno se desmarca el otro
+        const esCombo = ({ value }) => producto.adiciones.some(({ nombre, combo }) => combo && nombre === value);
+        if (target.name === 'adicion' && target.checked && esCombo(target)) {
+            casillas('adicion').filter((x) => x !== target && esCombo(x)).forEach((x) => { x.checked = false; });
+        }
+        actualizar();
+    });
+    modalForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Solo llega aquí si se eligieron las opciones obligatorias
+        agregarAlCarrito(lineaActual());
+        cerrarModal();
+        mostrarAviso(`✓ ${producto.nombre} agregado a tu pedido`);
+    });
+
+    document.querySelectorAll(SELECTOR_ITEMS).forEach((item) => {
+        item.addEventListener('click', () => abrirModal(item));
+
+        const itemProducto = productoDe.get(item);
+        if (!itemProducto || item.matches('button')) return; // Las bebidas ya son un botón
+
+        // Botón "Agregar": si no hay nada que elegir, va directo al carrito
+        const { nombre, opciones, elige, salsas, adiciones } = itemProducto;
+        const hayQueElegir = opciones.length || elige || salsas.length || adiciones.length;
+        const boton = crearBoton('add-btn', 'Agregar', (e) => {
+            e.stopPropagation();
+            if (hayQueElegir) {
+                abrirModal(item, boton);
+            } else {
+                agregarAlCarrito(nuevaLinea(nombre));
+                mostrarAviso(`✓ ${nombre} agregado a tu pedido`);
+            }
+        }, `Agregar ${nombre}`);
+
+        // En las tarjetas con foto, precio y botón comparten la última fila
+        const detalles = item.querySelector('.details');
+        if (!detalles) {
+            item.append(boton);
+            return;
+        }
+        const fila = crear('div', { className: 'card-actions' });
+        if (detalles.lastElementChild.matches('.price')) fila.append(detalles.lastElementChild);
+        fila.append(boton);
+        detalles.append(fila);
+    });
 
     modal.querySelector('.close-modal').addEventListener('click', cerrarModal);
     modal.addEventListener('click', (e) => {
@@ -190,4 +377,5 @@ const initModal = () => {
 };
 
 initScrollSpy();
+initBuscador(); // Antes que la ventana: así el texto "Agregar" no entra en la búsqueda
 initModal();
