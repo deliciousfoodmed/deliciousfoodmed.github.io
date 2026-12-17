@@ -29,6 +29,105 @@
       "iconos": "bacon lemon lemon"
     }
   ],
+  "hamburguesas": [
+    {
+      "id": "burger-de-carne",
+      "nombre": "Burger de Carne",
+      "disponible": true,
+      "precio": 24900,
+      "descripcion": "Croqueta de carne 120gr (molida 100% de res).",
+      "foto": "img/productos/burger_carne.webp"
+    },
+    {
+      "id": "burger-hawaiana",
+      "nombre": "Burger Hawaiana",
+      "disponible": true,
+      "precio": 26900,
+      "descripcion": "Carne de croqueta y piña en almíbar.",
+      "foto": "img/productos/burger_hawaiana.webp"
+    },
+    {
+      "id": "burger-doble-delicious",
+      "nombre": "Burger Doble Delicious",
+      "disponible": true,
+      "precio": 44500,
+      "descripcion": "2 hamburguesas de carne; una sobre otra.",
+      "foto": "img/productos/burger_doble_delicious.webp"
+    },
+    {
+      "id": "burger-delicious-food",
+      "nombre": "Burger Delicious Food",
+      "disponible": true,
+      "precio": 54900,
+      "descripcion": "La Bestia: Contiene Croqueta de Carne, Filete de Pollo, Carne Mechada y Chuleta Ahumada.",
+      "foto": "img/productos/burger_delicious.webp",
+      "etiqueta": "★ 4 PROTEÍNAS EN 1 ★"
+    },
+    {
+      "id": "burger-ranchera",
+      "nombre": "Burger Ranchera",
+      "disponible": true,
+      "precio": 29500,
+      "descripcion": "Filete de Solomo cortado y salteado con Cebolla Caramelizada",
+      "iconos": "burger fire carrot"
+    },
+    {
+      "id": "burger-de-mechada",
+      "nombre": "Burger de Mechada",
+      "disponible": true,
+      "precio": 29500,
+      "descripcion": "Deliciosa carne mechada.",
+      "foto": "img/productos/burger_mechada.webp"
+    },
+    {
+      "id": "burger-de-pollo",
+      "nombre": "Burger de Pollo",
+      "disponible": true,
+      "precio": 29000,
+      "descripcion": "Filete de pollo a la plancha.",
+      "iconos": "drumstick-bite burger leaf"
+    },
+    {
+      "id": "burger-de-chuleta",
+      "nombre": "Burger de Chuleta",
+      "disponible": true,
+      "precio": 30500,
+      "descripcion": "Chuleta ahumada.",
+      "foto": "img/productos/burger_chuleta.webp"
+    },
+    {
+      "id": "burger-mixta",
+      "nombre": "Burger Mixta",
+      "disponible": true,
+      "precio": 42000,
+      "descripcion": "Elige 2 Proteínas entre (Croqueta de Carne, Filete de pollo, Chuleta, Carne Desmechada o Solomo).",
+      "iconos": "burger bacon drumstick-bite",
+      "elige": 2,
+      "eligeDe": [
+        "Croqueta de Carne",
+        "Filete de Pollo",
+        "Chuleta",
+        "Carne Desmechada",
+        "Solomo"
+      ]
+    },
+    {
+      "id": "burger-mexicana",
+      "nombre": "Burger Mexicana",
+      "disponible": true,
+      "precio": 27500,
+      "descripcion": "Carne de Croqueta, Picante, Jalapeño y aguacate.",
+      "foto": "img/productos/burger_mexicana.webp"
+    },
+    {
+      "id": "burger-junior",
+      "nombre": "Burger Junior",
+      "disponible": true,
+      "precio": 18900,
+      "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
+      "iconos": "burger star cheese"
+    }
+  ],
   "perros-tipos": [
     {
       "id": "perro-tipo-i",
@@ -960,147 +1059,6 @@
       "etiqueta": "¡Hoy Tenemos! 👇",
       "textoSinPrecio": "Ver Opción de Hoy",
       "consulta": "Hola, ¿qué postre tienen hoy?"
-    }
-  ],
-  "hamburguesas": [
-    {
-      "id": "burger-de-carne",
-      "idAutomatico": "be3a0553-3c79-4eb5-9c22-084d9ef47d9a",
-      "nombre": "Burger de Carne",
-      "disponible": true,
-      "precio": 25100,
-      "opciones": [],
-      "descripcion": "Croqueta de carne 120gr (molida 100% de res).",
-      "foto": "img/productos/burger_carne.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-hawaiana",
-      "idAutomatico": "404623c4-166d-4f64-8e53-850ee6918ff5",
-      "nombre": "Burger Hawaiana",
-      "disponible": false,
-      "precio": 26900,
-      "opciones": [],
-      "descripcion": "Carne de croqueta y piña en almíbar.",
-      "foto": "img/productos/burger_hawaiana.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-doble-delicious",
-      "idAutomatico": "b52aa18b-c4e9-4b8b-8170-c65ac22fd203",
-      "nombre": "Burger Doble Delicious",
-      "disponible": true,
-      "precio": 44500,
-      "opciones": [],
-      "descripcion": "2 hamburguesas de carne; una sobre otra.",
-      "foto": "img/productos/burger_doble_delicious.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-delicious-food",
-      "idAutomatico": "1d5deadf-46b1-437c-90aa-a36769a1c12f",
-      "nombre": "Burger Delicious Food",
-      "disponible": true,
-      "precio": 54900,
-      "opciones": [],
-      "descripcion": "La Bestia: Contiene Croqueta de Carne, Filete de Pollo, Carne Mechada y Chuleta Ahumada.",
-      "foto": "img/productos/burger_delicious.webp",
-      "etiqueta": "★ 4 PROTEÍNAS EN 1 ★",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-ranchera",
-      "idAutomatico": "d92c3fb6-63f2-4f73-a18a-37b2ec399415",
-      "nombre": "Burger Ranchera",
-      "disponible": true,
-      "precio": 29500,
-      "opciones": [],
-      "descripcion": "Filete de Solomo cortado y salteado con Cebolla Caramelizada",
-      "iconos": "burger fire carrot",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-de-mechada",
-      "idAutomatico": "84193ef8-4e02-4ebd-b735-1dc4d09c18e9",
-      "nombre": "Burger de Mechada",
-      "disponible": true,
-      "precio": 29500,
-      "opciones": [],
-      "descripcion": "Deliciosa carne mechada.",
-      "foto": "img/productos/burger_mechada.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-de-pollo",
-      "idAutomatico": "6bc324de-4147-4f81-a56d-f98596c5ba3f",
-      "nombre": "Burger de Pollo",
-      "disponible": true,
-      "precio": 29000,
-      "opciones": [],
-      "descripcion": "Filete de pollo a la plancha.",
-      "iconos": "drumstick-bite burger leaf",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-de-chuleta",
-      "idAutomatico": "5f0b3164-4237-4312-85a0-95da2bd87800",
-      "nombre": "Burger de Chuleta",
-      "disponible": true,
-      "precio": 30500,
-      "opciones": [],
-      "descripcion": "Chuleta ahumada.",
-      "foto": "img/productos/burger_chuleta.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-mixta",
-      "idAutomatico": "b8dd8189-c5b0-410c-88d5-54f16f51e810",
-      "nombre": "Burger Mixta",
-      "disponible": true,
-      "precio": 42000,
-      "opciones": [],
-      "descripcion": "Elige 2 Proteínas entre (Croqueta de Carne, Filete de pollo, Chuleta, Carne Desmechada o Solomo).",
-      "iconos": "burger bacon drumstick-bite",
-      "elige": 2,
-      "eligeDe": [
-        "Croqueta de Carne",
-        "Filete de Pollo",
-        "Chuleta",
-        "Carne Desmechada",
-        "Solomo"
-      ]
-    },
-    {
-      "id": "burger-mexicana",
-      "idAutomatico": "3ef05e0a-8d7f-41da-913c-1a2d1a4b37ff",
-      "nombre": "Burger Mexicana",
-      "disponible": true,
-      "precio": 27500,
-      "opciones": [],
-      "descripcion": "Carne de Croqueta, Picante, Jalapeño y aguacate.",
-      "foto": "img/productos/burger_mexicana.webp",
-      "eligeDe": []
-    },
-    {
-      "id": "burger-junior",
-      "idAutomatico": "bed12b37-2f69-442f-9b03-083a178a3236",
-      "nombre": "Burger Junior",
-      "disponible": true,
-      "precio": 18900,
-      "opciones": [],
-      "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
-      "iconos": "burger star cheese",
-      "eligeDe": []
-    },
-    {
-      "idAutomatico": "4634af55-3955-42d9-94d2-008189b16f59",
-      "nombre": "Burger de Prueba",
-      "disponible": true,
-      "precio": 30000,
-      "opciones": [],
-      "descripcion": "ejemplo",
-      "foto": "img/productos/d44a3a4269bae0c6908ca399.jpg",
-      "eligeDe": []
     }
   ]
 }
