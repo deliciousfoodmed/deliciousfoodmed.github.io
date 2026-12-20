@@ -868,6 +868,11 @@ body > :is(header, nav, main, a, button) :focus-visible, .cart-float:focus-visib
 .cart-line-price { font-weight: 700; white-space: nowrap; }
 .cart-line-detail { font-size: 1rem; color: var(--texto-suave); line-height: 1.5; }
 .cart-line-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.cart-extra { margin-top: 12px; padding: 10px 14px; border: 1px dashed #d9b400; border-radius: 12px; background: #fff8d6; }
+.cart-extra-top { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; font-size: 1.05rem; color: var(--negro); }
+.cart-extra-label { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b5600; }
+.cart-extra-bottom { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 2px; }
+.cart-extra-bottom .link-btn { margin-left: auto; }
 
 .cart-empty {
     display: flex; flex-direction: column; align-items: center; gap: 10px;

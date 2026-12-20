@@ -129,7 +129,14 @@ const resumenCarrito = () => {
 
 const textoPorConfirmar = (n) => `+ ${n} ${n === 1 ? 'producto' : 'productos'} con precio por confirmar`;
 
-const detallesLinea = ({ id, elecciones, salsas, adiciones, cantidad }) => {
+// Las adiciones elegidas en una línea (papas, combos...), con su precio por unidad
+const adicionesDe = ({ id, adiciones }) => catalogo.get(id).adiciones.filter((x) => adiciones.includes(x.nombre));
+const precioAdicion = (x, cantidad) => `+${formatoPesos(x.precio * cantidad)}`;
+const multiplicaAdicion = (x, cantidad) => (cantidad > 1 ? `${cantidad} x ${formatoPesos(x.precio)}` : '');
+
+// En el carrito las adiciones van aparte (pintarAdicion); en el mensaje de WhatsApp, aquí
+const detallesLinea = (linea, conAdiciones = true) => {
+    const { id, elecciones, salsas, cantidad } = linea;
     const producto = catalogo.get(id);
     const detalles = [];
     if (elecciones.length) detalles.push(`Con: ${elecciones.join(' y ')}`);
@@ -137,8 +144,12 @@ const detallesLinea = ({ id, elecciones, salsas, adiciones, cantidad }) => {
         const todas = producto.botonTodas && salsas.length === producto.salsas.length;
         detalles.push(`Salsas: ${todas ? 'todas' : salsas.join(', ') || 'sin salsas'}`);
     }
-    producto.adiciones.filter((x) => adiciones.includes(x.nombre))
-        .forEach((x) => detalles.push(`Adición: ${x.nombre} +${formatoPesos(x.precio * cantidad)}${cantidad > 1 ? ` (${cantidad} x ${formatoPesos(x.precio)})` : ''}`));
+    if (conAdiciones) {
+        adicionesDe(linea).forEach((x) => {
+            const veces = multiplicaAdicion(x, cantidad);
+            detalles.push(`Adición: ${x.nombre} ${precioAdicion(x, cantidad)}${veces ? ` (${veces})` : ''}`);
+        });
+    }
     return detalles;
 };
 
@@ -185,6 +196,18 @@ const quitarNoDisponibles = () => {
         x.hidden = false;
     });
     mostrarAviso(texto);
+};
+
+// Quita una adición sin salir del carrito. Si queda igual a otra línea, se juntan
+const quitarAdicion = (linea, nombre) => {
+    linea.adiciones = linea.adiciones.filter((x) => x !== nombre);
+    const clave = ({ cantidad, ...resto }) => JSON.stringify(resto);
+    const igual = carrito.find((otra) => otra !== linea && clave(otra) === clave(linea));
+    if (igual) {
+        igual.cantidad = Math.min(igual.cantidad + linea.cantidad, CANTIDAD_MAXIMA);
+        carrito = carrito.filter((otra) => otra !== linea);
+    }
+    actualizarCarrito();
 };
 
 // Con cantidad 0 la línea sale del pedido
@@ -250,14 +273,27 @@ const pintarLinea = (linea, indice) => {
         crear('div', { className: 'cart-line-top' },
             crear('strong', {}, titulo),
             crear('span', { className: 'cart-line-price' }, textoLinea(linea))),
-        ...detallesLinea(linea).map((texto) => crear('p', { className: 'cart-line-detail' }, texto)),
+        ...detallesLinea(linea, false).map((texto) => crear('p', { className: 'cart-line-detail' }, texto)),
         crear('div', { className: 'cart-line-actions' },
             cantidad,
             crearBoton('link-btn', 'Quitar', () => {
                 cambiarCantidad(linea, 0);
                 document.getElementById('titulo-carrito').focus();
-            }, `Quitar ${titulo} del pedido`)));
+            }, `Quitar ${titulo} del pedido`)),
+        ...adicionesDe(linea).map((adicion) => pintarAdicion(linea, adicion, titulo)));
 };
+
+// La adición va en su propio recuadro, con su precio en negrita y su botón para quitarla
+const pintarAdicion = (linea, adicion, titulo) => crear('div', { className: 'cart-extra' },
+    crear('div', { className: 'cart-extra-top' },
+        crear('span', {}, crear('span', { className: 'cart-extra-label' }, 'Adición'), adicion.nombre),
+        crear('strong', { className: 'cart-line-price' }, precioAdicion(adicion, linea.cantidad))),
+    crear('div', { className: 'cart-extra-bottom' },
+        crear('span', { className: 'cart-line-detail' }, multiplicaAdicion(adicion, linea.cantidad)),
+        crearBoton('link-btn', 'Quitar', () => {
+            quitarAdicion(linea, adicion.nombre);
+            document.getElementById('titulo-carrito').focus();
+        }, `Quitar ${adicion.nombre} de ${titulo}`)));
 
 const pintarCarrito = () => {
     const { total, unidades, porConfirmar } = resumenCarrito();
