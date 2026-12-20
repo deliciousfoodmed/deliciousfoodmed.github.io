@@ -39,6 +39,14 @@
       "foto": "img/productos/burger_carne.webp"
     },
     {
+      "id": "burger-junior",
+      "nombre": "Burger Junior",
+      "disponible": true,
+      "precio": 18900,
+      "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
+      "iconos": "burger star cheese"
+    },
+    {
       "id": "burger-hawaiana",
       "nombre": "Burger Hawaiana",
       "disponible": true,
@@ -118,14 +126,6 @@
       "precio": 27500,
       "descripcion": "Carne de Croqueta, Picante, Jalapeño y aguacate.",
       "foto": "img/productos/burger_mexicana.webp"
-    },
-    {
-      "id": "burger-junior",
-      "nombre": "Burger Junior",
-      "disponible": true,
-      "precio": 18900,
-      "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
-      "iconos": "burger star cheese"
     }
   ],
   "perros-tipos": [
@@ -240,15 +240,15 @@
       "opciones": [
         {
           "nombre": "Para 2",
-          "precio": 48500
+          "precio": 43000
         },
         {
           "nombre": "Familiar",
-          "precio": 89900
+          "precio": 81000
         },
         {
           "nombre": "Jumbo",
-          "precio": 172900
+          "precio": 158000
         }
       ],
       "descripcion": "2 proteínas: Cerdo y Chorizo.",
@@ -434,7 +434,7 @@
   "chilon-papa-ranch": [
     {
       "id": "chilon",
-      "nombre": "Chilón",
+      "nombre": "Chilón (con cebolla caramelizada)",
       "disponible": true,
       "precio": 36000,
       "opciones": [
@@ -528,16 +528,16 @@
       "id": "mini-burger",
       "nombre": "Mini Burger",
       "disponible": true,
+      "precio": 14000,
       "descripcion": "Carne de 60gr, lechuga, tomate, queso mozzarella y salsa a tu elección.",
-      "textoSinPrecio": "Consultar",
       "iconos": "burger star leaf"
     },
     {
       "id": "mini-hot-dog",
       "nombre": "Mini Hot Dog",
       "disponible": true,
+      "precio": 14000,
       "descripcion": "Salchicha alemana, jamón, queso, tocineta, ripio y salsa a tu elección.",
-      "textoSinPrecio": "Consultar",
       "iconos": "hotdog star cheese"
     },
     {
