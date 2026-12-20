@@ -445,7 +445,7 @@
           "nombre": "Con Papas a la francesa"
         }
       ],
-      "descripcion": "Carne desmechada, pico de gallo, guacamole, crema agria, jalapeño sobre papas.",
+      "descripcion": "Carne desmechada, pico de gallo, guacamole, crema agria, jalapeño sobre papas a la francesa.",
       "foto": "img/productos/chilon.webp"
     },
     {
@@ -539,14 +539,6 @@
       "precio": 14000,
       "descripcion": "Salchicha alemana, jamón, queso, tocineta, ripio y salsa a tu elección.",
       "iconos": "hotdog star cheese"
-    },
-    {
-      "id": "mini-salchipapa",
-      "nombre": "Mini Salchipapa",
-      "disponible": true,
-      "precio": 15900,
-      "descripcion": "250gr de Papas a la Francesa, 1 Salchicha de muy buena calidad, 1 huevo de codorniz y Queso Mozzarella Rallado.",
-      "foto": "img/productos/salchi_mini.webp"
     }
   ],
   "pizzas": [
@@ -765,11 +757,6 @@
     {
       "id": "jugo-de-maracuya",
       "nombre": "Jugo de Maracuyá",
-      "disponible": true
-    },
-    {
-      "id": "jugo-de-mandarina",
-      "nombre": "Jugo de Mandarina",
       "disponible": true
     }
   ],
