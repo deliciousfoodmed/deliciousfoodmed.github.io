@@ -249,13 +249,51 @@ const initModal = () => {
 
     const marcados = (name) => [...modalForm.querySelectorAll(`[name="${name}"]:checked`)].map((x) => x.value);
 
-    const lineaActual = () => nuevaLinea(producto.id, {
+    const lineaActual = (datos = {}) => nuevaLinea(producto.id, {
         opcion: marcados('opcion')[0] || '',
         elecciones: marcados('eleccion'),
         salsas: marcados('salsa'),
         adiciones: marcados('adicion'),
+        llevar: marcados('llevar'),
         cantidad,
+        ...datos,
     });
+
+    // Salsas para llevar: plegadas hasta que se tocan, con "Ninguna" marcada al empezar
+    const crearLlevar = () => {
+        const grupo = crearGrupo('', 'checkbox', 'llevar', CONFIG.salsasParaLlevar.lista.map((texto) => ({ texto })));
+        grupo.classList.add('option-group--inline');
+        grupo.querySelector('legend').after(crear('label', { className: 'option-row option-row--all' },
+            crear('input', { type: 'checkbox', name: 'llevar-ninguna', checked: true }),
+            crear('span', {}, 'Ninguna')));
+        return crear('details', { className: 'llevar' },
+            crear('summary', {},
+                crear('span', { className: 'llevar-textos' },
+                    crear('span', { className: 'llevar-titulo' }, 'Salsas para llevar'),
+                    crear('span', { className: 'llevar-resumen' }, 'Ninguna'))),
+            grupo);
+    };
+
+    // Una observación por unidad ("Hamburguesa 1", "Hamburguesa 2"...). Con muchas, un solo campo para todas
+    const NOTAS_POR_UNIDAD = 10;
+    const pintarNotas = () => {
+        const campos = modalForm.querySelector('.notas-campos');
+        if (!campos) return;
+        const previas = [...campos.querySelectorAll('input')].map((x) => x.value);
+        const porUnidad = cantidad > 1 && cantidad <= NOTAS_POR_UNIDAD;
+        const etiqueta = (i) => {
+            if (porUnidad) return `${producto.observacion} ${i + 1}`;
+            return cantidad > 1 ? `Para todas (${cantidad})` : '';
+        };
+        campos.replaceChildren(...Array.from({ length: porUnidad ? cantidad : 1 }, (_, i) => {
+            const campo = crear('input', {
+                type: 'text', name: 'nota', maxLength: LARGO_NOTA, autocomplete: 'off',
+                value: previas[i] ?? '', placeholder: 'Ej.: partida, sin cebolla',
+            });
+            if (!etiqueta(i)) campo.setAttribute('aria-label', 'Observación');
+            return crear('label', { className: 'field nota' }, etiqueta(i), campo);
+        }));
+    };
 
     const actualizar = () => {
         // "Elige 2": al completar la cantidad se bloquean las demás casillas
@@ -269,10 +307,22 @@ const initModal = () => {
         }
 
         pintarCantidad(modalCantidad, cantidad, producto.nombre, (nueva) => {
+            const subio = nueva > cantidad;
             cantidad = nueva;
+            pintarNotas();
             actualizar();
-            modalCantidad.querySelector('.qty-btn:last-child').focus();
+            enfocarCantidad(modalCantidad, subio);
         });
+
+        // Salsas para llevar: al llegar al máximo se bloquean las demás; sin ninguna, queda "Ninguna"
+        const llevar = [...modalForm.querySelectorAll('[name="llevar"]')];
+        if (llevar.length) {
+            const elegidas = marcados('llevar');
+            llevar.forEach((x) => { x.disabled = elegidas.length >= producto.llevar && !x.checked; });
+            modalForm.querySelector('[name="llevar-ninguna"]').checked = !elegidas.length;
+            modalForm.querySelector('.llevar-resumen').textContent = elegidas.join(', ') || 'Ninguna';
+            modalForm.querySelector('.llevar legend').textContent = `Gratis. Elige hasta ${producto.llevar}${cantidad > 1 ? ' por unidad' : ''}.`;
+        }
 
         const linea = lineaActual();
         const faltaOpcion = producto.opciones.length > 0 && !linea.opcion;
@@ -314,13 +364,21 @@ const initModal = () => {
             }
             grupos.push(salsas);
         }
+        if (producto.llevar) grupos.push(crearLlevar());
         if (producto.adiciones.length) {
             const esCombo = producto.adiciones.some(({ combo }) => combo);
             grupos.push(crearGrupo(esCombo ? 'Llévalo en combo (opcional)' : 'Adiciones', 'checkbox', 'adicion',
                 producto.adiciones.map(({ nombre, precio }) => ({ texto: nombre, precio: `+${formatoPesos(precio)}` }))));
         }
+        if (producto.observacion) {
+            grupos.push(crear('fieldset', { className: 'option-group notas' },
+                crear('legend', {}, 'Observaciones (opcional)'),
+                crear('p', { className: 'notas-ayuda' }, 'Por ejemplo: partida, entera o sin algún ingrediente.'),
+                crear('div', { className: 'notas-campos' })));
+        }
         if (!producto.opciones.length) grupos.unshift(crear('p', { className: 'modal-price' })); // Lo llena actualizar()
         modalForm.replaceChildren(...grupos);
+        pintarNotas();
         actualizar();
     };
 
@@ -389,11 +447,16 @@ const initModal = () => {
     };
 
     modalForm.addEventListener('change', ({ target }) => {
+        // Escribir una observación no cambia nada más; así no se redibujan los botones que se van a tocar
+        if (target.name === 'nota') return;
         const casillas = (name) => [...modalForm.querySelectorAll(`[name="${name}"]`)];
 
         // "Todas las salsas" marca o desmarca todas; si luego se quita una, deja de estar marcada
         if (target.name === 'todas-las-salsas') casillas('salsa').forEach((x) => { x.checked = target.checked; });
         casillas('todas-las-salsas').forEach((x) => { x.checked = casillas('salsa').every((salsa) => salsa.checked); });
+
+        // "Ninguna" quita las salsas para llevar; marcar una salsa quita "Ninguna" (actualizar)
+        if (target.name === 'llevar-ninguna' && target.checked) casillas('llevar').forEach((x) => { x.checked = false; });
 
         // Solo un combo a la vez: al marcar uno se desmarca el otro
         const esCombo = ({ value }) => producto.adiciones.some(({ nombre, combo }) => combo && nombre === value);
@@ -404,7 +467,12 @@ const initModal = () => {
     });
     modalForm.addEventListener('submit', (e) => {
         e.preventDefault(); // Solo llega aquí si se eligieron las opciones obligatorias
-        const agregado = agregarAlCarrito(lineaActual());
+        // Las unidades con la misma observación van juntas; cada observación distinta, en su propia línea
+        const notas = [...modalForm.querySelectorAll('[name="nota"]')].map((x) => limpiar(x.value).slice(0, LARGO_NOTA));
+        const grupos = new Map();
+        if (notas.length > 1) notas.forEach((nota) => grupos.set(nota, (grupos.get(nota) || 0) + 1));
+        else grupos.set(notas[0] || '', cantidad);
+        const agregado = [...grupos].every(([nota, unidades]) => agregarAlCarrito(lineaActual({ nota, cantidad: unidades })));
         cerrarModal();
         avisarAgregado(agregado, producto.nombre);
     });
@@ -420,8 +488,8 @@ const initModal = () => {
         if (!itemProducto || item.matches('button')) return; // Las bebidas ya son un botón
 
         // Botón "Agregar": si no hay nada que elegir, va directo al carrito
-        const { id, nombre, opciones, elige, salsas, adiciones } = itemProducto;
-        const hayQueElegir = opciones.length || elige || salsas.length || adiciones.length;
+        const { id, nombre, opciones, elige, salsas, adiciones, llevar, observacion } = itemProducto;
+        const hayQueElegir = opciones.length || elige || salsas.length || adiciones.length || llevar || observacion;
         const boton = crearBoton('add-btn', 'Agregar', (e) => {
             e.stopPropagation();
             if (hayQueElegir) {

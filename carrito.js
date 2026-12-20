@@ -3,6 +3,7 @@
 
 const CLAVE_CARRITO = 'deliciousfood-carrito';
 const CANTIDAD_MAXIMA = 99;
+const LARGO_NOTA = 80; // Letras máximas de una observación
 
 // --- 1. UTILIDADES ---
 const formatoPesos = (valor) => `$${String(valor).replace(/\B(?=(\d{3})+$)/g, '.')}`;
@@ -43,20 +44,22 @@ const armarCatalogo = () => {
             tituloSalsas: salsas?.titulo,
             botonTodas: Boolean(salsas?.botonTodas),
             adiciones: CONFIG.adiciones[ficha.seccion] || [],
+            llevar: CONFIG.salsasParaLlevar?.cantidad[ficha.seccion] || 0, // Salsas para llevar por unidad
+            observacion: CONFIG.observaciones?.[ficha.seccion] || '',     // '' = sin observaciones
         };
         catalogo.set(producto.id, producto);
         productoDe.set(tarjeta, producto);
     });
 
     catalogo.set(CONFIG.papitas.id, {
-        ...CONFIG.papitas, opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [],
+        ...CONFIG.papitas, opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [], llevar: 0, observacion: '',
     });
 };
 
 // --- 3. CARRITO ---
 // Cada línea guarda qué se pidió; los precios se toman siempre del catálogo actual
 const nuevaLinea = (id, datos = {}) => ({
-    id, opcion: '', elecciones: [], salsas: [], adiciones: [], cantidad: 1, ...datos,
+    id, opcion: '', elecciones: [], salsas: [], adiciones: [], llevar: [], nota: '', cantidad: 1, ...datos,
 });
 
 // Precio de una unidad sin adiciones (null = por confirmar)
@@ -101,6 +104,8 @@ const validarLinea = (linea) => {
         elecciones,
         salsas: producto.salsas.filter((x) => aLista(linea.salsas).includes(x)),
         adiciones: producto.adiciones.map((x) => x.nombre).filter((x) => aLista(linea.adiciones).includes(x)),
+        llevar: CONFIG.salsasParaLlevar.lista.filter((x) => aLista(linea.llevar).includes(x)).slice(0, producto.llevar),
+        nota: producto.observacion ? limpiar(aTexto(linea.nota)).slice(0, LARGO_NOTA) : '',
         cantidad: Math.floor(linea.cantidad),
     });
 };
@@ -144,6 +149,11 @@ const detallesLinea = (linea, conAdiciones = true) => {
         const todas = producto.botonTodas && salsas.length === producto.salsas.length;
         detalles.push(`Salsas: ${todas ? 'todas' : salsas.join(', ') || 'sin salsas'}`);
     }
+    if (producto.llevar) {
+        const porUnidad = cantidad > 1 && linea.llevar.length ? ' (por unidad)' : '';
+        detalles.push(`Salsas para llevar${porUnidad}: ${linea.llevar.join(', ') || 'ninguna'}`);
+    }
+    if (linea.nota) detalles.push(`Observación: ${linea.nota}`);
     if (conAdiciones) {
         adicionesDe(linea).forEach((x) => {
             const veces = multiplicaAdicion(x, cantidad);

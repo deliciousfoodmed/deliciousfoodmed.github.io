@@ -31,20 +31,20 @@
   ],
   "hamburguesas": [
     {
-      "id": "burger-de-carne",
-      "nombre": "Burger de Carne",
-      "disponible": true,
-      "precio": 24900,
-      "descripcion": "Croqueta de carne 120gr (molida 100% de res).",
-      "foto": "img/productos/burger_carne.webp"
-    },
-    {
       "id": "burger-junior",
       "nombre": "Burger Junior",
       "disponible": true,
       "precio": 18900,
       "descripcion": "Croqueta de Carne de 80gr, Queso mozzarella, Jamón, Ripio, Lechuga, Tomate y Salsas de la casa",
       "iconos": "burger star cheese"
+    },
+    {
+      "id": "burger-de-carne",
+      "nombre": "Burger de Carne",
+      "disponible": true,
+      "precio": 24900,
+      "descripcion": "Croqueta de carne 120gr (molida 100% de res).",
+      "foto": "img/productos/burger_carne.webp"
     },
     {
       "id": "burger-hawaiana",

@@ -29,6 +29,20 @@ const CONFIG = {
         },
     ],
 
+    // Salsas para llevar (gratis), aparte de las de arriba. Se muestran plegadas, con la opción "Ninguna".
+    // "cantidad" dice cuántas puede elegir el cliente por cada unidad, según la sección
+    salsasParaLlevar: {
+        lista: ['Ajo', 'Rosada', 'Maíz', 'Queso', 'BBQ', 'Roja', 'Mostaza', 'Piña artesanal', 'Ahumada'],
+        cantidad: {
+            hamburguesas: 2, perros: 2, pepitos: 2, chuzos: 2, infantil: 2,
+            picadas: 4, salchipapas: 4, especiales: 4, 'chilon-papa-ranch': 4, maicito: 4, burrito: 4,
+        },
+    },
+
+    // Secciones donde el cliente escribe una observación para cada unidad ("partida", "sin cebolla"...).
+    // El texto es el nombre de cada unidad: "Hamburguesa 1", "Hamburguesa 2"...
+    observaciones: { hamburguesas: 'Hamburguesa' },
+
     // Adiciones con costo, por sección. El precio va sin puntos.
     // combo: true = solo se puede elegir uno de los combos
     adiciones: {
