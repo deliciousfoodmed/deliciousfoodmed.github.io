@@ -59,13 +59,31 @@ const nuevaLinea = (id, datos = {}) => ({
     id, opcion: '', elecciones: [], salsas: [], adiciones: [], cantidad: 1, ...datos,
 });
 
-const precioUnitario = ({ id, opcion, adiciones }) => {
+// Precio de una unidad sin adiciones (null = por confirmar)
+const precioBase = ({ id, opcion }) => {
     const producto = catalogo.get(id);
-    const base = opcion ? producto.opciones.find(({ label }) => label === opcion).precio : producto.precio;
-    if (base === null) return null;
-    return producto.adiciones
-        .filter((adicion) => adiciones.includes(adicion.nombre))
-        .reduce((suma, adicion) => suma + adicion.precio, base);
+    return opcion ? producto.opciones.find(({ label }) => label === opcion).precio : producto.precio;
+};
+
+// Lo que suman las adiciones elegidas para una unidad (papas, combos...)
+const precioAdiciones = ({ id, adiciones }) => catalogo.get(id).adiciones
+    .filter((adicion) => adiciones.includes(adicion.nombre))
+    .reduce((suma, adicion) => suma + adicion.precio, 0);
+
+// Precio de una unidad con sus adiciones; null si el producto aún no tiene precio
+const precioUnitario = (linea) => {
+    const base = precioBase(linea);
+    return base === null ? null : base + precioAdiciones(linea);
+};
+
+// Lo que se puede cobrar seguro: si el producto no tiene precio, al menos sus adiciones
+const precioConocido = (linea) => precioUnitario(linea) ?? precioAdiciones(linea);
+
+// "$34.400", "$10.000 + por confirmar" o "Por confirmar"
+const textoLinea = (linea, cantidad = linea.cantidad) => {
+    if (precioUnitario(linea) !== null) return formatoPesos(precioUnitario(linea) * cantidad);
+    const adiciones = precioAdiciones(linea);
+    return adiciones ? `${formatoPesos(adiciones * cantidad)} + por confirmar` : 'Por confirmar';
 };
 
 // Descarta lo guardado que ya no exista en la carta (producto eliminado o agotado, salsa retirada...)
@@ -103,10 +121,9 @@ const resumenCarrito = () => {
     let unidades = 0;
     let porConfirmar = 0;
     carrito.forEach((linea) => {
-        const precio = precioUnitario(linea);
         unidades += linea.cantidad;
-        if (precio === null) porConfirmar += linea.cantidad;
-        else total += precio * linea.cantidad;
+        total += precioConocido(linea) * linea.cantidad;
+        if (precioUnitario(linea) === null) porConfirmar += linea.cantidad;
     });
     return { total, unidades, porConfirmar };
 };
@@ -122,7 +139,7 @@ const detallesLinea = ({ id, elecciones, salsas, adiciones }) => {
         detalles.push(`Salsas: ${todas ? 'todas' : salsas.join(', ') || 'sin salsas'}`);
     }
     producto.adiciones.filter((x) => adiciones.includes(x.nombre))
-        .forEach((x) => detalles.push(`Adición: ${x.nombre} (+${formatoPesos(x.precio)})`));
+        .forEach((x) => detalles.push(`Adición: ${x.nombre} (${formatoPesos(x.precio)}, ya incluido en el precio)`));
     return detalles;
 };
 
@@ -221,7 +238,6 @@ const irAPaso = (paso) => {
 };
 
 const pintarLinea = (linea, indice) => {
-    const precio = precioUnitario(linea);
     const titulo = tituloLinea(linea);
     const cantidad = crear('div', { className: 'qty' });
     pintarCantidad(cantidad, linea.cantidad, titulo, (nueva) => {
@@ -234,7 +250,7 @@ const pintarLinea = (linea, indice) => {
     return crear('li', { className: 'cart-line' },
         crear('div', { className: 'cart-line-top' },
             crear('strong', {}, titulo),
-            crear('span', { className: 'cart-line-price' }, textoPrecio(precio === null ? null : precio * linea.cantidad))),
+            crear('span', { className: 'cart-line-price' }, textoLinea(linea))),
         ...detallesLinea(linea).map((texto) => crear('p', { className: 'cart-line-detail' }, texto)),
         crear('div', { className: 'cart-line-actions' },
             cantidad,
@@ -322,13 +338,10 @@ const redactarPedido = () => {
     const { total, porConfirmar } = resumenCarrito();
     const pagaCon = dato('paga-con');
 
-    const productos = carrito.flatMap((linea) => {
-        const precio = precioUnitario(linea);
-        return [
-            `*${linea.cantidad} x ${tituloLinea(linea)}*: ${textoPrecio(precio === null ? null : precio * linea.cantidad).toLowerCase()}`,
-            ...detallesLinea(linea).map((texto) => `   - ${texto}`),
-        ];
-    });
+    const productos = carrito.flatMap((linea) => [
+        `*${linea.cantidad} x ${tituloLinea(linea)}*: ${textoLinea(linea).toLowerCase()}`,
+        ...detallesLinea(linea).map((texto) => `   - ${texto}`),
+    ]);
 
     return [
         '*NUEVO PEDIDO - DELICIOUS FOOD EXPRESS*',

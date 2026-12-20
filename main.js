@@ -276,8 +276,18 @@ const initModal = () => {
 
         const linea = lineaActual();
         const faltaOpcion = producto.opciones.length > 0 && !linea.opcion;
-        const precio = faltaOpcion ? null : precioUnitario(linea);
-        modalTotal.textContent = precio === null ? '' : formatoPesos(precio * cantidad);
+        const sinNadaQueSumar = precioUnitario(linea) === null && !precioAdiciones(linea);
+        modalTotal.textContent = faltaOpcion || sinNadaQueSumar ? '' : textoLinea(linea);
+
+        // El precio grande muestra la suma: "$26.900 + $7.500 = $34.400"
+        const precioVisible = modalForm.querySelector('.modal-price');
+        if (precioVisible) {
+            const base = producto.precio === null ? 'Precio por confirmar' : formatoPesos(producto.precio);
+            const adiciones = precioAdiciones(linea);
+            // \u00a0 (espacio que no separa): en pantallas angostas "+ $7.500" y "= $34.400" no se parten
+            const suma = producto.precio === null ? '' : ` =\u00a0${formatoPesos(producto.precio + adiciones)}`;
+            precioVisible.textContent = adiciones ? `${base} +\u00a0${formatoPesos(adiciones)}${suma}` : base;
+        }
     };
 
     const pintarFormulario = () => {
@@ -306,10 +316,7 @@ const initModal = () => {
             grupos.push(crearGrupo(esCombo ? 'Llévalo en combo (opcional)' : 'Adiciones', 'checkbox', 'adicion',
                 producto.adiciones.map(({ nombre, precio }) => ({ texto: nombre, precio: `+${formatoPesos(precio)}` }))));
         }
-        if (!producto.opciones.length) {
-            grupos.unshift(crear('p', { className: 'modal-price' },
-                producto.precio === null ? 'Precio por confirmar' : formatoPesos(producto.precio)));
-        }
+        if (!producto.opciones.length) grupos.unshift(crear('p', { className: 'modal-price' })); // Lo llena actualizar()
         modalForm.replaceChildren(...grupos);
         actualizar();
     };
