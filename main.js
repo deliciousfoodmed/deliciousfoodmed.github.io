@@ -276,8 +276,11 @@ const initModal = () => {
 
         const linea = lineaActual();
         const faltaOpcion = producto.opciones.length > 0 && !linea.opcion;
-        const sinNadaQueSumar = precioUnitario(linea) === null && !precioAdiciones(linea);
-        modalTotal.textContent = faltaOpcion || sinNadaQueSumar ? '' : textoLinea(linea);
+        // El botón dice cuánto suma al pedido: producto y adiciones ("Agregar $34.400")
+        const adicionesTotal = precioAdiciones(linea) * cantidad;
+        const sinPrecio = precioUnitario(linea) === null;
+        if (faltaOpcion || (sinPrecio && !adicionesTotal)) modalTotal.textContent = '';
+        else modalTotal.textContent = sinPrecio ? `${formatoPesos(adicionesTotal)} + por confirmar` : formatoPesos(precioUnitario(linea) * cantidad);
 
         // El precio grande muestra la suma: "$26.900 + $7.500 = $34.400"
         const precioVisible = modalForm.querySelector('.modal-price');

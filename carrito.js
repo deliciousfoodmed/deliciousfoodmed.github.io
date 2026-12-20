@@ -79,11 +79,10 @@ const precioUnitario = (linea) => {
 // Lo que se puede cobrar seguro: si el producto no tiene precio, al menos sus adiciones
 const precioConocido = (linea) => precioUnitario(linea) ?? precioAdiciones(linea);
 
-// "$34.400", "$10.000 + por confirmar" o "Por confirmar"
-const textoLinea = (linea, cantidad = linea.cantidad) => {
-    if (precioUnitario(linea) !== null) return formatoPesos(precioUnitario(linea) * cantidad);
-    const adiciones = precioAdiciones(linea);
-    return adiciones ? `${formatoPesos(adiciones * cantidad)} + por confirmar` : 'Por confirmar';
+// Precio del producto sin sus adiciones: las adiciones se muestran aparte, con su precio (detallesLinea)
+const textoLinea = (linea) => {
+    const base = precioBase(linea);
+    return textoPrecio(base === null ? null : base * linea.cantidad);
 };
 
 // Descarta lo guardado que ya no exista en la carta (producto eliminado o agotado, salsa retirada...)
@@ -130,7 +129,7 @@ const resumenCarrito = () => {
 
 const textoPorConfirmar = (n) => `+ ${n} ${n === 1 ? 'producto' : 'productos'} con precio por confirmar`;
 
-const detallesLinea = ({ id, elecciones, salsas, adiciones }) => {
+const detallesLinea = ({ id, elecciones, salsas, adiciones, cantidad }) => {
     const producto = catalogo.get(id);
     const detalles = [];
     if (elecciones.length) detalles.push(`Con: ${elecciones.join(' y ')}`);
@@ -139,7 +138,7 @@ const detallesLinea = ({ id, elecciones, salsas, adiciones }) => {
         detalles.push(`Salsas: ${todas ? 'todas' : salsas.join(', ') || 'sin salsas'}`);
     }
     producto.adiciones.filter((x) => adiciones.includes(x.nombre))
-        .forEach((x) => detalles.push(`Adición: ${x.nombre} (${formatoPesos(x.precio)}, ya incluido en el precio)`));
+        .forEach((x) => detalles.push(`Adición: ${x.nombre} +${formatoPesos(x.precio * cantidad)}${cantidad > 1 ? ` (${cantidad} x ${formatoPesos(x.precio)})` : ''}`));
     return detalles;
 };
 
