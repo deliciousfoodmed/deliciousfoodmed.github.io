@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Página para el negocio: no aparece en buscadores ni tiene enlace desde la carta -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Verificar pedido · Delicious Food Express</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="verificar.css">
+
+    <!-- Los mismos productos y precios de la carta -->
+    <script src="config.js" defer></script>
+    <script src="carta.js" defer></script>
+    <script src="verificar.js" defer></script>
+</head>
+<body>
+    <main class="hoja">
+        <header class="encabezado">
+            <p class="marca">Delicious Food Express</p>
+            <h1>Verificar pedido</h1>
+            <p>Pega el mensaje que llegó por WhatsApp. Esta página vuelve a sumar el pedido con los precios de la carta y te avisa si el total no coincide.</p>
+        </header>
+
+        <section class="tarjeta" aria-labelledby="titulo-mensaje">
+            <h2 id="titulo-mensaje"><span class="numero">1</span> Mensaje del pedido</h2>
+            <label class="oculto" for="mensaje">Mensaje del pedido</label>
+            <textarea id="mensaje" rows="7" placeholder="Mantén presionado aquí y elige Pegar, o usa el botón."></textarea>
+            <div class="botones">
+                <button type="button" id="pegar" class="boton boton--oscuro">Pegar mensaje</button>
+                <button type="button" id="borrar" class="boton boton--claro">Borrar</button>
+            </div>
+            <p id="aviso-carga" class="aviso aviso--error" role="alert" hidden></p>
+        </section>
+
+        <p id="estado" class="estado" role="status" hidden></p>
+
+        <section id="detalle" class="tarjeta" aria-labelledby="titulo-detalle" hidden>
+            <h2 id="titulo-detalle">Productos del pedido</h2>
+            <ul id="lineas" class="lineas"></ul>
+        </section>
+
+        <section id="factura" class="tarjeta" aria-labelledby="titulo-factura" hidden>
+            <h2 id="titulo-factura"><span class="numero">2</span> Factura para el cliente</h2>
+
+            <div id="precios-faltantes"></div>
+            <label class="campo" id="campo-domicilio">Valor del domicilio
+                <input type="text" id="domicilio" inputmode="numeric" autocomplete="off" placeholder="Ejemplo: 5000">
+            </label>
+
+            <dl class="resumen">
+                <div><dt>Productos</dt><dd id="r-productos"></dd></div>
+                <div id="fila-domicilio"><dt>Domicilio</dt><dd id="r-domicilio"></dd></div>
+                <div class="resumen-total"><dt>Total a pagar</dt><dd id="r-total"></dd></div>
+                <div id="fila-cambio" hidden><dt>Cambio (paga con <span id="r-paga"></span>)</dt><dd id="r-cambio"></dd></div>
+            </dl>
+
+            <h3>Mensaje para el cliente</h3>
+            <pre id="texto-factura" class="texto-factura"></pre>
+            <div class="botones">
+                <a id="enviar" class="boton boton--whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+                <button type="button" id="copiar" class="boton boton--claro">Copiar mensaje</button>
+            </div>
+            <p id="sin-telefono" class="nota" hidden>El pedido no trae teléfono: copia el mensaje y pégalo en el chat del cliente.</p>
+        </section>
+
+        <p class="nota">Se usan los precios que tiene la carta ahora. Si cambiaste un precio después de recibir el pedido, el total puede no coincidir.
+            Lo que pegas aquí no se guarda ni se envía a ningún lado.</p>
+    </main>
+</body>
+</html>

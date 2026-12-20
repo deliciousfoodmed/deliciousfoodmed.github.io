@@ -1,0 +1,84 @@
+/* Página para el negocio: verificar un pedido y armar la factura (verificar.html) */
+:root {
+    --amarillo: #FFD700;
+    --negro: #0f172a;
+    --texto: #444;
+    --texto-suave: #555;
+    --linea: #e6e6e3;
+    --crema: #fffbf0;
+    --verde: #1b7a3d;
+    --verde-whatsapp: #25d366;
+    --rojo: #b3261e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Archivo', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+body { background: #f4f4f4; color: var(--texto); line-height: 1.5; }
+
+.hoja { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; display: grid; gap: 16px; }
+.encabezado { padding: 22px 20px; border-radius: 18px; background: var(--negro); color: #f7f3ea; }
+.encabezado h1 { color: var(--amarillo); font-size: 1.8rem; line-height: 1.2; margin-bottom: 6px; }
+.marca { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+
+.tarjeta { padding: 18px; border: 1px solid var(--linea); border-radius: 18px; background: #fff; }
+.tarjeta h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--negro); font-size: 1.2rem; }
+.tarjeta h3 { margin: 18px 0 8px; color: var(--negro); font-size: 1rem; }
+.numero {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--amarillo); color: var(--negro); font-size: 0.95rem;
+}
+
+textarea, .campo input {
+    display: block; width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc; border-radius: 10px;
+    background: #fff; color: var(--negro);
+    font-size: 1rem; /* Menos de 16px hace que el iPhone acerque la pantalla */
+}
+textarea { resize: vertical; min-height: 150px; }
+.campo { display: block; margin-bottom: 14px; color: var(--negro); font-weight: 700; }
+.campo input { margin-top: 6px; }
+:is(textarea, input, .boton):focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto;
+    min-height: 48px; padding: 12px 18px;
+    border: 1px solid transparent; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; text-decoration: none; text-align: center;
+    cursor: pointer;
+}
+.boton--oscuro { background: var(--negro); color: var(--amarillo); }
+.boton--claro { background: #fff; border-color: #ccc; color: var(--negro); }
+.boton--whatsapp { background: var(--verde-whatsapp); color: #fff; }
+
+.estado { padding: 16px 18px; border-radius: 14px; font-size: 1.02rem; }
+.estado ul { margin: 8px 0 8px 20px; }
+.estado--bien { background: #e3f5e9; color: var(--verde); }
+.estado--mal { background: #fdeceb; color: var(--rojo); }
+.estado--aviso, .aviso--error { background: #fff3cd; color: #5c4400; }
+.aviso { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-weight: 600; }
+
+.lineas { list-style: none; }
+.linea { padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.linea:last-child { border-bottom: 0; }
+.linea--mal { color: var(--rojo); }
+.linea-fila { display: flex; justify-content: space-between; gap: 12px; color: var(--negro); overflow-wrap: anywhere; }
+.linea-fila strong { white-space: nowrap; }
+.linea-extra { padding-left: 14px; color: var(--texto-suave); font-size: 0.95rem; }
+
+.resumen { margin-top: 4px; }
+.resumen > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.resumen dd { font-weight: 700; color: var(--negro); white-space: nowrap; }
+.resumen-total { font-size: 1.25rem; font-weight: 800; color: var(--negro); }
+.resumen-total dd { font-weight: 800; }
+
+.texto-factura {
+    padding: 14px; border-radius: 12px;
+    background: var(--crema); border: 1px dashed #d9b400;
+    color: var(--negro); font-size: 0.95rem;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.nota { color: var(--texto-suave); font-size: 0.9rem; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

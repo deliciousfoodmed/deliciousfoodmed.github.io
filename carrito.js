@@ -397,7 +397,10 @@ const redactarPedido = () => {
         '',
         `*TOTAL: ${formatoPesos(total)}*`,
         ...(porConfirmar ? [textoPorConfirmar(porConfirmar)] : []),
-        ...(esDomicilio ? ['Domicilio no incluido en el total'] : []),
+        // El cliente puede cambiar el texto antes de enviarlo: el total final lo confirma el negocio (verificar.html)
+        esDomicilio
+            ? 'Domicilio no incluido: te confirmamos su valor y el total final al responder.'
+            : 'Te confirmamos el total final al responder.',
         '',
         '*DATOS DEL CLIENTE*',
         `Nombre: ${dato('nombre')}`,
