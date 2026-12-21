@@ -384,8 +384,6 @@ const redactarPedido = () => {
     const { total, porConfirmar } = resumenCarrito();
     const pagaCon = dato('paga-con');
 
-    
-
     const productos = carrito.flatMap((linea) => [
         `*${linea.cantidad} x ${tituloLinea(linea)}*: ${textoLinea(linea).toLowerCase()}`,
         ...detallesLinea(linea).map((texto) => `   - ${texto}`),
