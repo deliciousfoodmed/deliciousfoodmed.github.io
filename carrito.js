@@ -323,6 +323,7 @@ const pintarCarrito = () => {
         x.hidden = porConfirmar === 0;
         x.textContent = textoPorConfirmar(porConfirmar);
     });
+    validarFormulario(); // Si cambia el total, "¿Con cuánto pagas?" puede dejar de alcanzar
 };
 
 // --- 7. SUGERENCIAS ANTES DE ENVIAR ---
@@ -382,6 +383,8 @@ const redactarPedido = () => {
     const esDomicilio = tipo === 'domicilio';
     const { total, porConfirmar } = resumenCarrito();
     const pagaCon = dato('paga-con');
+
+    
 
     const productos = carrito.flatMap((linea) => [
         `*${linea.cantidad} x ${tituloLinea(linea)}*: ${textoLinea(linea).toLowerCase()}`,
@@ -448,6 +451,12 @@ const validarFormulario = () => {
     });
     const digitos = campo('telefono').value.replace(/\D/g, '').length;
     campo('telefono').setCustomValidity(digitos >= 7 && digitos <= 13 ? '' : 'Escribe un teléfono válido, por ejemplo 300 123 4567.');
+
+    // "¿Con cuánto pagas?" es opcional, pero si se escribe debe alcanzar para el total (vale el pago exacto)
+    const { total } = resumenCarrito();
+    const pagaCon = campo('paga-con').value.trim();
+    const alcanza = !pagaCon || (/\d/.test(pagaCon) && Number(pagaCon.replace(/\D/g, '')) >= total);
+    campo('paga-con').setCustomValidity(alcanza ? '' : `Escribe un valor completo, igual o mayor al total: ${formatoPesos(total)}.`);
 };
 
 document.getElementById('opciones-pago').append(...CONFIG.formasDePago.map((forma) => crear('label', { className: 'option-row' },
@@ -481,7 +490,16 @@ document.getElementById('vaciar-carrito').addEventListener('click', () => {
     actualizarCarrito();
     irAPaso('carrito');
 });
-document.getElementById('enviar-whatsapp').addEventListener('click', () => irAPaso('listo'));
+document.getElementById('enviar-whatsapp').addEventListener('click', (e) => {
+    // Las sugerencias pudieron subir el total por encima de "¿Con cuánto pagas?"
+    if (!formDatos.checkValidity()) {
+        e.preventDefault();
+        irAPaso('datos');
+        formDatos.reportValidity();
+        return;
+    }
+    irAPaso('listo');
+});
 document.getElementById('pedido-nuevo').addEventListener('click', () => {
     carrito = [];
     actualizarCarrito();
