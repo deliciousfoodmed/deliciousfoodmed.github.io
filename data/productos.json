@@ -4,6 +4,7 @@
       "id": "nachos-duo",
       "nombre": "Nachos Dúo",
       "disponible": true,
+      "precio": 12000,
       "descripcion": "Con salsa de queso y guacamole.",
       "iconos": "cheese pepper-hot leaf"
     },
@@ -11,6 +12,7 @@
       "id": "bastones-de-queso",
       "nombre": "Bastones de Queso",
       "disponible": true,
+      "precio": 10000,
       "descripcion": "Acompañados de mermelada de mora.",
       "iconos": "bread-slice cheese cheese"
     },
@@ -18,6 +20,7 @@
       "id": "dip-de-pimenton",
       "nombre": "Dip de Pimentón",
       "disponible": true,
+      "precio": 10000,
       "descripcion": "Dip de queso crema con mermelada de pimentón sobre una base de galleta salada.",
       "iconos": "pepper-hot cookie-bite cheese"
     },
@@ -25,6 +28,7 @@
       "id": "chori-bocados",
       "nombre": "Chori-bocados",
       "disponible": true,
+      "precio": 10000,
       "descripcion": "Rodajas de chorizo de cerdo acompañado de arepitas y limón.",
       "iconos": "bacon lemon lemon"
     }
