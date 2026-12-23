@@ -12,24 +12,29 @@ const CONFIG = {
     // Vacío ('') = no se muestran. La dirección escrita está en index.html (sección "visitanos")
     ubicacion: 'https://maps.app.goo.gl/8Rn4PATpvCVAvwvr7',
 
-    // Salsas que puede elegir el cliente. "secciones" es el "id" de cada sección en index.html.
+    // Salsas que van ENCIMA del producto. "secciones" es el "id" de cada sección en index.html.
+    // "ayuda" es la frase corta debajo del título; "enMensaje" es como sale en el WhatsApp.
     // botonTodas: true agrega arriba una casilla para marcarlas todas de una vez
     salsas: [
         {
-            titulo: 'Salsas (elige las que quieras)',
+            titulo: 'Salsas para agregarle encima a tu pedido',
+            ayuda: 'Las servimos encima de tu comida. Elige las que quieras, o ninguna.',
+            enMensaje: 'Salsas encima',
             lista: ['Ajo', 'Rosada', 'Roja', 'BBQ', 'Maíz', 'Queso', 'Ahumada', 'Mostaza', 'Piña'],
             secciones: ['pepitos', 'picadas', 'chuzos', 'salchipapas', 'especiales', 'chilon-papa-ranch', 'maicito', 'burrito'],
             botonTodas: true,
         },
         {
-            titulo: 'Salsas de la casa para la preparación',
+            titulo: 'Salsas de la casa para agregarle a tu pedido',
+            ayuda: 'Se las ponemos a tu comida al prepararla. Elige las que quieras, o ninguna.',
+            enMensaje: 'Salsas de la casa (en la preparación)',
             lista: ['Ajo', 'Rosada', 'Mostaza', 'Piña'],
             secciones: ['hamburguesas', 'perros', 'infantil'],
             botonTodas: false,
         },
     ],
 
-    // Salsas para llevar (gratis), aparte de las de arriba. Se muestran plegadas, con la opción "Ninguna".
+    // Salsas para llevar (gratis): van APARTE, no encima. Se muestran plegadas, con la opción "Ninguna".
     // "cantidad" dice cuántas puede elegir el cliente por cada unidad, según la sección
     salsasParaLlevar: {
         lista: ['Ajo', 'Rosada', 'Maíz', 'Queso', 'BBQ', 'Roja', 'Mostaza', 'Piña artesanal', 'Ahumada'],
@@ -39,9 +44,23 @@ const CONFIG = {
         },
     },
 
-    // Secciones donde el cliente escribe una observación para cada unidad ("partida", "sin cebolla"...).
-    // El texto es el nombre de cada unidad: "Hamburguesa 1", "Hamburguesa 2"...
-    observaciones: { hamburguesas: 'Hamburguesa' },
+    // Secciones donde el cliente escribe una observación para cada unidad ("sin cebolla", "partida"...).
+    // "unidad" es el nombre de cada una: "Hamburguesa 1", "Hamburguesa 2"... "ejemplo" sale en gris dentro del cuadro
+    observaciones: {
+        entradas: { unidad: 'Entrada', ejemplo: 'sin guacamole' },
+        hamburguesas: { unidad: 'Hamburguesa', ejemplo: 'partida, sin cebolla' },
+        perros: { unidad: 'Perro', ejemplo: 'sin cebolla, sin ripio' },
+        pepitos: { unidad: 'Pepito', ejemplo: 'sin vegetales' },
+        picadas: { unidad: 'Picada', ejemplo: 'sin chorizo' },
+        chuzos: { unidad: 'Unidad', ejemplo: 'bien asado' },
+        salchipapas: { unidad: 'Salchipapa', ejemplo: 'sin cebolla caramelizada' },
+        especiales: { unidad: 'Sándwich', ejemplo: 'sin cebolla caramelizada' },
+        'chilon-papa-ranch': { unidad: 'Unidad', ejemplo: 'sin cebolla, sin jalapeño' },
+        maicito: { unidad: 'Maicito', ejemplo: 'sin tocineta' },
+        burrito: { unidad: 'Burrito', ejemplo: 'sin vegetales' },
+        infantil: { unidad: 'Unidad', ejemplo: 'sin tomate' },
+        pizzas: { unidad: 'Pizza', ejemplo: 'sin cebolla, sin champiñones' },
+    },
 
     // Adiciones con costo, por sección. El precio va sin puntos.
     // combo: true = solo se puede elegir uno de los combos

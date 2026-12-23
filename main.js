@@ -269,7 +269,7 @@ const initModal = () => {
         return crear('details', { className: 'llevar' },
             crear('summary', {},
                 crear('span', { className: 'llevar-textos' },
-                    crear('span', { className: 'llevar-titulo' }, 'Salsas para llevar'),
+                    crear('span', { className: 'llevar-titulo' }, 'Salsas aparte para llevar'),
                     crear('span', { className: 'llevar-resumen' }, 'Ninguna'))),
             grupo);
     };
@@ -282,13 +282,13 @@ const initModal = () => {
         const previas = [...campos.querySelectorAll('input')].map((x) => x.value);
         const porUnidad = cantidad > 1 && cantidad <= NOTAS_POR_UNIDAD;
         const etiqueta = (i) => {
-            if (porUnidad) return `${producto.observacion} ${i + 1}`;
+            if (porUnidad) return `${producto.observacion.unidad} ${i + 1}`;
             return cantidad > 1 ? `Para todas (${cantidad})` : '';
         };
         campos.replaceChildren(...Array.from({ length: porUnidad ? cantidad : 1 }, (_, i) => {
             const campo = crear('input', {
                 type: 'text', name: 'nota', maxLength: LARGO_NOTA, autocomplete: 'off',
-                value: previas[i] ?? '', placeholder: 'Ej.: partida, sin cebolla',
+                value: previas[i] ?? '', placeholder: `Ej.: ${producto.observacion.ejemplo}`,
             });
             if (!etiqueta(i)) campo.setAttribute('aria-label', 'Observación');
             return crear('label', { className: 'field nota' }, etiqueta(i), campo);
@@ -321,7 +321,7 @@ const initModal = () => {
             llevar.forEach((x) => { x.disabled = elegidas.length >= producto.llevar && !x.checked; });
             modalForm.querySelector('[name="llevar-ninguna"]').checked = !elegidas.length;
             modalForm.querySelector('.llevar-resumen').textContent = elegidas.join(', ') || 'Ninguna';
-            modalForm.querySelector('.llevar legend').textContent = `Gratis. Elige hasta ${producto.llevar}${cantidad > 1 ? ' por unidad' : ''}.`;
+            modalForm.querySelector('.llevar legend').textContent = `Van aparte, no encima. Gratis: elige hasta ${producto.llevar}${cantidad > 1 ? ' por unidad' : ''}.`;
         }
 
         const linea = lineaActual();
@@ -362,6 +362,7 @@ const initModal = () => {
                     crear('input', { type: 'checkbox', name: 'todas-las-salsas' }),
                     crear('span', {}, 'Todas las salsas')));
             }
+            if (producto.ayudaSalsas) salsas.querySelector('legend').after(crear('p', { className: 'option-ayuda' }, producto.ayudaSalsas));
             grupos.push(salsas);
         }
         if (producto.llevar) grupos.push(crearLlevar());
@@ -372,8 +373,8 @@ const initModal = () => {
         }
         if (producto.observacion) {
             grupos.push(crear('fieldset', { className: 'option-group notas' },
-                crear('legend', {}, 'Observaciones (opcional)'),
-                crear('p', { className: 'notas-ayuda' }, 'Por ejemplo: partida, entera o sin algún ingrediente.'),
+                crear('legend', {}, '¿Lo quieres sin algún ingrediente? (opcional)'),
+                crear('p', { className: 'option-ayuda' }, 'Escribe aquí lo que le quitamos o cambiamos, por ejemplo: sin cebolla.'),
                 crear('div', { className: 'notas-campos' })));
         }
         if (!producto.opciones.length) grupos.unshift(crear('p', { className: 'modal-price' })); // Lo llena actualizar()

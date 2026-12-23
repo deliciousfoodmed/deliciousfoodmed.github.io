@@ -42,17 +42,19 @@ const armarCatalogo = () => {
             ...ficha,
             salsas: salsas?.lista || [],
             tituloSalsas: salsas?.titulo,
+            ayudaSalsas: salsas?.ayuda || '',
+            salsasEnMensaje: salsas?.enMensaje || 'Salsas',
             botonTodas: Boolean(salsas?.botonTodas),
             adiciones: CONFIG.adiciones[ficha.seccion] || [],
             llevar: CONFIG.salsasParaLlevar?.cantidad[ficha.seccion] || 0, // Salsas para llevar por unidad
-            observacion: CONFIG.observaciones?.[ficha.seccion] || '',     // '' = sin observaciones
+            observacion: CONFIG.observaciones?.[ficha.seccion] || null,   // { unidad, ejemplo }; null = sin observaciones
         };
         catalogo.set(producto.id, producto);
         productoDe.set(tarjeta, producto);
     });
 
     catalogo.set(CONFIG.papitas.id, {
-        ...CONFIG.papitas, opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [], llevar: 0, observacion: '',
+        ...CONFIG.papitas, opciones: [], elige: 0, eligeDe: [], salsas: [], adiciones: [], llevar: 0, observacion: null,
     });
 };
 
@@ -147,11 +149,11 @@ const detallesLinea = (linea, conAdiciones = true) => {
     if (elecciones.length) detalles.push(`Con: ${elecciones.join(' y ')}`);
     if (producto.salsas.length) {
         const todas = producto.botonTodas && salsas.length === producto.salsas.length;
-        detalles.push(`Salsas: ${todas ? 'todas' : salsas.join(', ') || 'sin salsas'}`);
+        detalles.push(`${producto.salsasEnMensaje}: ${todas ? 'todas' : salsas.join(', ') || 'ninguna'}`);
     }
     if (producto.llevar) {
         const porUnidad = cantidad > 1 && linea.llevar.length ? ' (por unidad)' : '';
-        detalles.push(`Salsas para llevar${porUnidad}: ${linea.llevar.join(', ') || 'ninguna'}`);
+        detalles.push(`Salsas aparte para llevar${porUnidad}: ${linea.llevar.join(', ') || 'ninguna'}`);
     }
     if (linea.nota) detalles.push(`Observación: ${linea.nota}`);
     if (conAdiciones) {

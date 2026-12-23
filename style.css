@@ -694,8 +694,11 @@ button.agotado::after { content: 'Agotado'; }
 .llevar .option-group { margin: 0; padding: 0 15px 15px; }
 .llevar legend { font-weight: 400; color: var(--texto-suave); }
 
-/* Observaciones de cada hamburguesa */
-.notas-ayuda { margin-bottom: 10px; color: var(--texto-suave); font-size: 0.95rem; }
+/* Frase de ayuda bajo el título de un grupo (salsas, observaciones) */
+.option-ayuda { flex: 1 0 100%; margin: 0 0 10px; color: var(--texto-suave); font-size: 0.95rem; }
+.option-group--inline .option-ayuda { margin-bottom: 2px; }
+
+/* Observaciones de cada producto */
 .notas .field { margin-bottom: 10px; font-size: 1rem; }
 
 .btn-price {
